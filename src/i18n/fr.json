@@ -1,0 +1,248 @@
+{
+  "language": {
+    "label": "Choisir la langue",
+    "fr": "français",
+    "en": "anglais",
+    "ar": "arabe"
+  },
+  "currency": {
+    "displayLabel": "Devise d’affichage",
+    "euro": "(EUR)",
+    "usDollar": "(USD)",
+    "tunisianDinar": "(TND)",
+    "rateAttribution": "Taux fournis par ExchangeRate-API",
+    "loadingRates": "Chargement des taux de change...",
+    "rateUnavailable": "Taux de change indisponibles ; les prix sont affichés dans leur devise d’origine."
+  },
+  "nav": {
+    "home": "Accueil",
+    "about": "A Propos",
+    "offers": "Offers",
+    "demand": "Demande"
+  },
+  "footer": {
+    "copyright": "© 2026 Ekrilly Immobilière. Tous droits réservés",
+    "privacyPolicy": "Politique de confidentialité",
+    "termsOfService": "Conditions de service"
+  },
+  "search": {
+    "placeholder": "Rechercher un logement...",
+    "label": "Recherche"
+  },
+  "filter": {
+    "location": "Lieu",
+    "allLocations": "Toutes les localités",
+    "type": "Type",
+    "allTypes": "Tous les types",
+    "price": "Prix",
+    "min": "Min",
+    "max": "Max"
+  },
+  "home": {
+    "title": "Chez vous, partout et ailleurs",
+    "loadingListings": "Chargement des logements...",
+    "listingsError": "Impossible de charger les logements. Veuillez réessayer.",
+    "noListings": "Aucun logement trouvé.",
+    "helmetTitle": "Ekrilly Immo | Immobilier a Tunis",
+    "helmetDescription": "Trouvez les meilleures offres immobilières avec Ekrilly Immo. Vente, location, achat de maisons, appartements, terrains.",
+    "helmetKeywords": "immobilier, maisons à vendre, location, Tunis"
+  },
+  "about": {
+    "bannerAlt": "Bannière verte sur une colline avec vue sur les montagnes",
+    "fiabilite": "Fiabilité",
+    "respect": "Respect",
+    "service": "Service",
+    "securite": "Sécurité",
+    "fiabilite_text": "Les annonces sur Kasa sont réputées pour leur fiabilité absolue. Les photos des logements sont fidèles à la réalité, et toutes les informations sont vérifiées régulièrement par nos équipes afin de garantir leur exactitude.",
+    "respect_text": "Chez ekrilly-immo, la bienveillance est primordiale. Toute forme de discrimination ou de perturbation du voisinage entraînera l'exclusion de notre plateforme.",
+    "service_text": "Notre équipe est là pour vous offrir une expérience parfaite. N'hésitez pas à nous contacter pour toute question.",
+    "securite_text": "La sécurité est notre priorité chez Kasa. Chaque logement respecte nos critères de sécurité, et les notes laissées par les utilisateurs nous aident à vérifier leur conformité. Nous proposons également des ateliers sur la sécurité domestique pour nos hôtes."
+  },
+  "collapse": {
+    "description": "Description",
+    "equipments": "Equipements"
+  },
+  "listing": {
+    "priceLabel": "Prix",
+    "loading": "Chargement des détails du logement...",
+    "loadError": "Impossible de charger les détails du logement. Veuillez réessayer.",
+    "hostImageAlt": "Photo de profil du propriétaire",
+    "carouselPrevious": "Afficher les images précédentes",
+    "carouselNext": "Afficher les images suivantes",
+    "carouselImageAlt": "Intérieur du logement",
+    "reservation": {
+      "title": "Réserver ce logement",
+      "loginRequired": "Connectez-vous pour effectuer une réservation.",
+      "dateIn": "Date d’arrivée",
+      "dateOut": "Date de départ",
+      "total": "Total",
+      "submit": "Demander une réservation",
+      "submitting": "Envoi en cours...",
+      "success": "Votre demande de réservation a été envoyée.",
+      "error": "Impossible de créer la réservation. Veuillez réessayer.",
+      "unavailable": "Les informations de réservation sont indisponibles. Veuillez réessayer plus tard.",
+      "ownListing": "Vous ne pouvez pas réserver votre propre logement.",
+      "invalidDates": "Choisissez une date d’arrivée future et une date de départ ultérieure."
+    }
+  },
+  "contact": {
+    "phone": "Téléphone",
+    "email": "E-mail",
+    "whatsapp": "WhatsApp",
+    "facebook": "Facebook"
+  },
+  "demande": {
+    "title": "Ekrilly Immobilière",
+    "phoneHint": "8 chiffres sans espaces",
+    "labels": {
+      "nomPrenom": "Nom et Prénom *",
+      "telephone": "Numéro de Téléphone *",
+      "typeLocation": "Type de Location *",
+      "region": "Région en Tunisie *",
+      "typeBien": "Type de Bien *",
+      "budget": "Budget (DT) *",
+      "details": "Détails supplémentaires"
+    },
+    "options": {
+      "select": "-- Sélectionnez --",
+      "location_jour": "Location par jour",
+      "location_mois": "Location par mois",
+      "achat": "Achat",
+      "appartement": "Appartement",
+      "villa": "Villa",
+      "terrain": "Terrain",
+      "local_commercial": "Local Commercial"
+    },
+    "submit": {
+      "sending": "Envoi en cours...",
+      "submit": "Soumettre la Demande",
+      "success": "Votre demande a été soumise avec succès!",
+      "error": "Une erreur est survenue. Veuillez réessayer."
+    }
+  },
+  "notFound": {
+    "title": "404",
+    "message": "Oups! La page que vous demandez n'existe pas.",
+    "back": "Retourner sur la page d'accueil"
+  },
+  "admin": {
+    "title": "Gestion des Demandes",
+    "loading": "Chargement...",
+    "error": "Erreur:",
+    "notAvailable": "N/D",
+    "searchPlaceholder": "Rechercher des demandes...",
+    "total": "Total: {count} demandes",
+    "table": {
+      "id": "ID",
+      "name": "Nom & Prénom",
+      "phone": "Téléphone",
+      "type": "Type",
+      "region": "Région",
+      "property": "Bien",
+      "budget": "Budget (DT)",
+      "date": "Date",
+      "actions": "Actions"
+    },
+    "pagination": {
+      "prev": "Précédent",
+      "next": "Suivant"
+    },
+    "actions": {
+      "view": "Voir",
+      "delete": "Supprimer"
+    }
+  },
+  "auth": {
+    "name": "Nom complet",
+    "email": "Adresse e-mail",
+    "whatsapp": "WhatsApp (facultatif)",
+    "type": "Type de compte",
+    "password": "Mot de passe",
+    "confirmPassword": "Confirmer le mot de passe",
+    "logout": "Déconnexion",
+    "login": {
+      "title": "Connexion",
+      "subtitle": "Bienvenue chez Ekrilly Immobilière",
+      "button": "Se connecter",
+      "noAccount": "Vous n’avez pas de compte ?",
+      "success": "Connexion réussie",
+      "error": "E-mail ou mot de passe incorrect"
+    },
+    "register": {
+      "title": "Inscription",
+      "subtitle": "Créez votre compte immobilier",
+      "button": "Créer mon compte",
+      "hasAccount": "Vous avez déjà un compte ?",
+      "passwordMatch": "Les mots de passe ne correspondent pas",
+      "exists": "Cette adresse e-mail existe déjà",
+      "success": "Votre compte a été créé avec succès",
+      "error": "Impossible de créer le compte. Veuillez réessayer."
+    }
+  },
+  "profile": {
+    "title": "Mon profil",
+    "subtitle": "Informations de votre compte",
+    "loading": "Chargement du profil...",
+    "loadError": "Impossible de charger le profil. Veuillez réessayer.",
+    "notFound": "Utilisateur introuvable.",
+    "name": "Nom complet",
+    "email": "Adresse e-mail",
+    "whatsapp": "WhatsApp",
+    "type": "Type de compte",
+    "notProvided": "Non renseigné",
+    "reservations": {
+      "title": "Mes réservations",
+      "clientTitle": "Mes demandes de réservation",
+      "ownerTitle": "Réservations de mes logements",
+      "loading": "Chargement des réservations...",
+      "loadError": "Impossible de charger les réservations. Veuillez réessayer.",
+      "empty": "Aucune réservation dans cette liste.",
+      "house": "Logement",
+      "dateIn": "Arrivée",
+      "dateOut": "Départ",
+      "amount": "Montant total",
+      "status": "Statut",
+      "confirmed": "Confirmée en attente de paiement",
+      "pending": "Non confirmée",
+      "accept": "Accepter la réservation",
+      "accepting": "Acceptation...",
+      "acceptError": "Impossible d’accepter cette réservation. Veuillez réessayer."
+    },
+    "house": {
+      "title": "Ajouter un logement",
+      "subtitle": "Publiez les informations de votre logement.",
+      "description": "Description",
+      "chooseDescription": "Choisissez une description",
+      "descriptionRequired": "Veuillez choisir une description.",
+      "localisation": "Localisation",
+      "chooseRegion": "Sélectionnez une région",
+      "mapHint": "Cliquez sur la carte pour choisir l’emplacement. Vous pouvez déplacer le repère.",
+      "mapLabel": "Carte de sélection de l’emplacement",
+      "locateMe": "Utiliser ma position actuelle",
+      "locating": "Détection de votre position...",
+      "locationSelected": "Position définie. Vous pouvez déplacer le repère sur la carte.",
+      "locationUnavailable": "Position indisponible. Autorisez la localisation ou choisissez un point sur la carte.",
+      "locationUnsupported": "La géolocalisation n’est pas prise en charge par ce navigateur.",
+      "locationPlaceholder": "Sélectionnez un emplacement sur la carte",
+      "locationRequired": "Veuillez sélectionner une région.",
+      "pricePerNight": "Prix par nuit",
+      "currency": "Devise",
+      "euro": "Euro (EUR)",
+      "usDollar": "Dollar américain (USD)",
+      "tunisianDinar": "Dinar tunisien (TND)",
+      "images": "Photos du logement",
+      "imagesHint": "Sélectionnez une ou plusieurs images. Elles apparaîtront ici avant l’envoi.",
+      "removeImage": "Supprimer",
+      "options": "Options / équipements",
+      "wifi": "Wi-Fi",
+      "airConditioning": "Climatisation",
+      "petsAllowed": "Animaux acceptés",
+      "submit": "Ajouter le logement",
+      "saving": "Envoi en cours...",
+      "success": "Votre logement a été ajouté avec succès.",
+      "error": "Impossible d’ajouter le logement. Veuillez réessayer.",
+      "cloudinaryConfigError": "Configurez le nom Cloudinary et un préréglage de téléversement non signé pour envoyer les photos.",
+      "imageUploadError": "Impossible de téléverser une photo. Vérifiez votre configuration Cloudinary et réessayez."
+    }
+  }
+}

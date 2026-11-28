@@ -1,0 +1,263 @@
+import React, { useEffect, useState } from 'react';
+import { Navigate, useNavigate } from 'react-router-dom';
+import Layout from '../components/layout';
+import { useTranslation } from '../i18n/LanguageProvider';
+import '../styles/auth.css';
+import api from '../api';
+import AddHouseForm from '../components/AddHouseForm';
+
+const getStoredUserId = () => {
+  try {
+    const user = JSON.parse(localStorage.getItem('ekrilly_current_user') || 'null');
+    return user?.id === undefined || user.id === null || user.id === ''
+      ? null
+      : String(user.id);
+  } catch {
+    return null;
+  }
+};
+
+const isPropertyOwner = (profile) => {
+  const type = String(profile?.type || '').trim().toLowerCase();
+  return ['owner', 'proprietaire', 'propriétaire', 'landlord', 'host', 'agent'].includes(type);
+};
+
+const ReservationSection = ({
+  title,
+  reservations,
+  isLoading,
+  error,
+  t,
+  canAcceptReservations = false,
+  onAcceptReservation,
+  acceptingReservationId,
+  reservationActionErrorId,
+}) => (
+  <section className="profile-reservation-section">
+    <h3>{title}</h3>
+    {isLoading && <p className="profile-state" role="status">{t('profile.reservations.loading')}</p>}
+    {!isLoading && error && (
+      <p className="auth-message" role="alert">{t('profile.reservations.loadError')}</p>
+    )}
+    {!isLoading && !error && reservations.length === 0 && (
+      <p className="profile-state">{t('profile.reservations.empty')}</p>
+    )}
+    {!isLoading && !error && reservations.length > 0 && (
+      <ul className="profile-reservation-list">
+        {reservations.map((reservation) => (
+          <li className="profile-reservation-card" key={reservation.id}>
+            <h4>{t('profile.reservations.house')} #{reservation.house_id}</h4>
+            <dl className="profile-reservation-details">
+              <div>
+                <dt>{t('profile.reservations.dateIn')}</dt>
+                <dd>{reservation.date_in ? String(reservation.date_in).slice(0, 10) : t('profile.notProvided')}</dd>
+              </div>
+              <div>
+                <dt>{t('profile.reservations.dateOut')}</dt>
+                <dd>{reservation.date_out ? String(reservation.date_out).slice(0, 10) : t('profile.notProvided')}</dd>
+              </div>
+              <div>
+                <dt>{t('profile.reservations.amount')}</dt>
+                <dd>{reservation.montant ?? t('profile.notProvided')}</dd>
+              </div>
+              <div>
+                <dt>{t('profile.reservations.status')}</dt>
+                <dd>
+                  <span
+                    className={`profile-reservation-status ${
+                      reservation.confirme === true ? 'is-confirmed' : 'is-pending'
+                    }`}
+                  >
+                    {reservation.confirme === true
+                      ? t('profile.reservations.confirmed')
+                      : t('profile.reservations.pending')}
+                  </span>
+                </dd>
+              </div>
+            </dl>
+            {canAcceptReservations && reservation.confirme !== true && (
+              <>
+                <button
+                  className="profile-reservation-accept-button"
+                  type="button"
+                  onClick={() => onAcceptReservation(reservation.id)}
+                  disabled={acceptingReservationId !== null}
+                >
+                  {acceptingReservationId === String(reservation.id)
+                    ? t('profile.reservations.accepting')
+                    : t('profile.reservations.accept')}
+                </button>
+                {reservationActionErrorId === String(reservation.id) && (
+                  <p className="auth-message" role="alert">
+                    {t('profile.reservations.acceptError')}
+                  </p>
+                )}
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+);
+
+const Profile = () => {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const [userId] = useState(getStoredUserId);
+  const [profile, setProfile] = useState(null);
+  const [errorKey, setErrorKey] = useState('');
+  const [isLoading, setIsLoading] = useState(true);
+  const [reservations, setReservations] = useState([]);
+  const [reservationsError, setReservationsError] = useState(false);
+  const [areReservationsLoading, setAreReservationsLoading] = useState(true);
+  const [acceptingReservationId, setAcceptingReservationId] = useState(null);
+  const [reservationActionErrorId, setReservationActionErrorId] = useState(null);
+
+  const handleLogout = () => {
+    localStorage.removeItem('ekrilly_current_user');
+    navigate('/login', { replace: true });
+  };
+
+  const handleAcceptReservation = async (reservationId) => {
+    const reservationKey = String(reservationId);
+    setAcceptingReservationId(reservationKey);
+    setReservationActionErrorId(null);
+
+    try {
+      await api.patch(`/api/reservations/${encodeURIComponent(reservationKey)}`, { confirme: true });
+      setReservations((currentReservations) => currentReservations.map((reservation) => (
+        String(reservation.id) === reservationKey
+          ? { ...reservation, confirme: true }
+          : reservation
+      )));
+    } catch {
+      setReservationActionErrorId(reservationKey);
+    } finally {
+      setAcceptingReservationId(null);
+    }
+  };
+
+  useEffect(() => {
+    if (!userId) return undefined;
+
+    let isActive = true;
+    api.get(`/api/users/${encodeURIComponent(userId)}`)
+      .then(({ data }) => {
+        if (isActive) setProfile(data);
+      })
+      .catch((error) => {
+        if (isActive) {
+          setErrorKey(error.response?.status === 404 ? 'profile.notFound' : 'profile.loadError');
+        }
+      })
+      .finally(() => {
+        if (isActive) setIsLoading(false);
+      });
+
+    return () => {
+      isActive = false;
+    };
+  }, [userId]);
+
+  useEffect(() => {
+    if (!userId) return undefined;
+
+    let isActive = true;
+    api.get('/api/reservations')
+      .then(({ data }) => {
+        if (!Array.isArray(data)) {
+          throw new Error('Invalid reservations response');
+        }
+        if (isActive) setReservations(data);
+      })
+      .catch(() => {
+        if (isActive) setReservationsError(true);
+      })
+      .finally(() => {
+        if (isActive) setAreReservationsLoading(false);
+      });
+
+    return () => {
+      isActive = false;
+    };
+  }, [userId]);
+
+  if (!userId) return <Navigate to="/login" replace />;
+
+  const clientReservations = reservations.filter(
+    (reservation) => String(reservation.user_client_id) === userId
+  );
+  const ownerReservations = reservations.filter(
+    (reservation) => String(reservation.user_owner_id) === userId
+  );
+  const profileIsOwner = isPropertyOwner(profile);
+
+  return (
+    <Layout>
+      <section className="auth-page profile-page">
+        <div className="auth-card profile-card">
+          <div className="auth-heading">
+            <span className="auth-icon" aria-hidden="true">⌂</span>
+            <p>{t('profile.subtitle')}</p>
+            <h1>{t('profile.title')}</h1>
+          </div>
+
+          {isLoading && <p className="profile-state" role="status">{t('profile.loading')}</p>}
+          {errorKey && <p className="auth-message" role="alert">{t(errorKey)}</p>}
+          {profile && (
+            <>
+              <dl className="profile-details">
+                <div className="profile-row">
+                  <dt>{t('profile.name')}</dt>
+                  <dd>{profile.fullname || t('profile.notProvided')}</dd>
+                </div>
+                <div className="profile-row">
+                  <dt>{t('profile.email')}</dt>
+                  <dd>{profile.email || t('profile.notProvided')}</dd>
+                </div>
+                <div className="profile-row">
+                  <dt>{t('profile.whatsapp')}</dt>
+                  <dd>{profile.whatsapp || t('profile.notProvided')}</dd>
+                </div>
+                <div className="profile-row">
+                  <dt>{t('profile.type')}</dt>
+                  <dd>{profile.type || t('profile.notProvided')}</dd>
+                </div>
+              </dl>
+              {isPropertyOwner(profile) && <AddHouseForm ownerId={userId} />}
+            </>
+          )}
+          <section className="profile-reservations">
+            <h2>{t('profile.reservations.title')}</h2>
+            <ReservationSection
+              title={t('profile.reservations.clientTitle')}
+              reservations={clientReservations}
+              isLoading={areReservationsLoading}
+              error={reservationsError}
+              t={t}
+            />
+            {profileIsOwner && (
+              <ReservationSection
+                title={t('profile.reservations.ownerTitle')}
+                reservations={ownerReservations}
+                isLoading={areReservationsLoading}
+                error={reservationsError}
+                t={t}
+                canAcceptReservations
+                onAcceptReservation={handleAcceptReservation}
+                acceptingReservationId={acceptingReservationId}
+                reservationActionErrorId={reservationActionErrorId}
+              />
+            )}
+          </section>
+          <button className="auth-submit profile-logout-button" type="button" onClick={handleLogout}>
+            {t('auth.logout')}
+          </button>
+        </div>
+      </section>
+    </Layout>
+  );
+};
+
+export default Profile;

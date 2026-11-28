@@ -1,0 +1,83 @@
+[
+  {
+    "id": "7cbb3789",
+    "type": "Daily rental",
+    "title": "Large house in Kerkennah",
+    "description": "Enjoy the charm of Parisian life in a beautiful apartment close to public transport and many shops. The apartment is fully equipped and also has parking for guests travelling by car.",
+    "location": "Kerkennah - Sfax",
+    "equipments": ["Bathroom", "Equipped kitchen", "Refrigerator", "Kettle", "Wi-Fi", "Television", "Hangers", "Basic amenities"],
+    "tags": ["Kerkennah", "S+3", "Large house"]
+  },
+  {
+    "id": "2139a258",
+    "type": "Daily rental",
+    "title": "Beautiful S+1 apartment in Hay El Wahat",
+    "description": "Enjoy the charm of Parisian life in a beautiful apartment close to public transport and many shops. The apartment is fully equipped and also has parking for guests travelling by car.",
+    "location": "Tunis - Laouina",
+    "equipments": ["Kettle", "Bathroom", "Equipped kitchen", "Refrigerator", "Wi-Fi", "TV", "Hangers", "Oven", "Microwave", "Parking"],
+    "tags": ["Tunis", "Laouina", "S+1"]
+  },
+  {
+    "id": "ba55a0cc",
+    "type": "Daily rental",
+    "title": "Beautiful S+2 apartment in Hay El Wahat",
+    "description": "Enjoy the charm of Parisian life in a beautiful apartment close to public transport and many shops. The apartment is fully equipped and also has parking for guests travelling by car.",
+    "location": "Tunis - Laouina",
+    "equipments": ["Kettle", "Bathroom", "Equipped kitchen", "Refrigerator", "Wi-Fi", "TV", "Hangers", "Oven", "Microwave", "Parking"],
+    "tags": ["Tunis", "Laouina", "S+2"]
+  },
+  {
+    "id": "ba55a0c1",
+    "type": "Daily rental",
+    "title": "Beautiful S+2 apartment in Hay El Wahat",
+    "description": "Enjoy the charm of Parisian life in a beautiful apartment close to public transport and many shops. The apartment is fully equipped and also has parking for guests travelling by car.",
+    "location": "Tunis - Laouina",
+    "equipments": ["Kettle", "Bathroom", "Equipped kitchen", "Refrigerator", "Wi-Fi", "TV", "Hangers", "Oven", "Microwave", "Parking"],
+    "tags": ["Tunis", "Laouina", "S+2"]
+  },
+  {
+    "id": "2139a317",
+    "type": "Daily rental",
+    "title": "Beautiful S+1 apartment in Hay El Wahat",
+    "description": "Enjoy the charm of Parisian life in a beautiful apartment close to public transport and many shops. The apartment is fully equipped and also has parking for guests travelling by car.",
+    "location": "Tunis - Laouina",
+    "equipments": ["Kettle", "Bathroom", "Equipped kitchen", "Refrigerator", "Wi-Fi", "TV", "Hangers", "Oven", "Microwave", "Parking"],
+    "tags": ["Tunis", "Laouina", "S+1"]
+  },
+  {
+    "id": "c67ab8a7",
+    "type": "Daily rental",
+    "title": "Beautiful S+1 apartment near Chams Clinic",
+    "description": "Enjoy the charm of Parisian life in a beautiful apartment close to public transport and many shops. The apartment is fully equipped and also has parking for guests travelling by car.",
+    "location": "Tunis, Sfax, Route Gremda km 3.5",
+    "equipments": ["Basic amenities", "Microwave", "Walk-in shower", "Refrigerator", "Wi-Fi"],
+    "tags": ["Sfax", "S+1", "Apartment"]
+  },
+  {
+    "id": "b9123946",
+    "type": "Daily rental",
+    "title": "Beautiful S+2 apartment near Chams Clinic",
+    "description": "Enjoy the charm of Parisian life in a beautiful apartment close to public transport and many shops. The apartment is fully equipped and also has parking for guests travelling by car.",
+    "location": "Tunis, Sfax, Route Gremda km 3.5",
+    "equipments": ["Parking", "Hair dryer", "Washing machine", "Wi-Fi", "Equipped kitchen", "Television"],
+    "tags": ["Sfax", "S+2", "Apartment"]
+  },
+  {
+    "id": "2cf259e1",
+    "type": "Daily rental",
+    "title": "High-end S+1 apartment",
+    "description": "A high-end S+1 apartment in Laouina, Hay El Wahat.",
+    "location": "Tunis - Laouina",
+    "equipments": ["Sofa bed", "Oven", "Hair dryer", "Wi-Fi"],
+    "tags": ["Laouina", "Studio", "S+1"]
+  },
+  {
+    "id": "7cbb378e",
+    "type": "Daily rental",
+    "title": "Large house in Kerkennah",
+    "description": "Enjoy the charm of Parisian life in a beautiful apartment close to public transport and many shops. The apartment is fully equipped and also has parking for guests travelling by car.",
+    "location": "Kerkennah - Sfax",
+    "equipments": ["Bathroom", "Equipped kitchen", "Refrigerator", "Kettle", "Wi-Fi", "Television", "Hangers", "Basic amenities"],
+    "tags": ["Kerkennah", "S+3", "Large house"]
+  }
+]

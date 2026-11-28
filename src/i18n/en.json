@@ -1,0 +1,248 @@
+{
+  "language": {
+    "label": "Select language",
+    "fr": "French",
+    "en": "English",
+    "ar": "Arabic"
+  },
+  "currency": {
+    "displayLabel": "Display currency",
+    "euro": "(EUR)",
+    "usDollar": "(USD)",
+    "tunisianDinar": "(TND)",
+    "rateAttribution": "Rates by ExchangeRate-API",
+    "loadingRates": "Loading exchange rates...",
+    "rateUnavailable": "Exchange rates unavailable; prices are shown in their original currency."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About us",
+    "offers": "Listings",
+    "demand": "Request"
+  },
+  "footer": {
+    "copyright": "© 2026 Ekrilly Real Estate. All rights reserved.",
+    "privacyPolicy": "Privacy policy",
+    "termsOfService": "Terms of service"
+  },
+  "search": {
+    "placeholder": "Search for a property...",
+    "label": "Search"
+  },
+  "filter": {
+    "location": "Location",
+    "allLocations": "All locations",
+    "type": "Type",
+    "allTypes": "All types",
+    "price": "Price",
+    "min": "Min",
+    "max": "Max"
+  },
+  "home": {
+    "title": "Feel at home, wherever you are",
+    "loadingListings": "Loading properties...",
+    "listingsError": "Could not load properties. Please try again.",
+    "noListings": "No properties found.",
+    "helmetTitle": "Ekrilly Real Estate | Property in Tunis",
+    "helmetDescription": "Find the best property listings with Ekrilly Real Estate. Buy or rent houses, apartments, and land.",
+    "helmetKeywords": "real estate, property for sale, rentals, Tunis"
+  },
+  "about": {
+    "bannerAlt": "Green hillside with a mountain view",
+    "fiabilite": "Reliability",
+    "respect": "Respect",
+    "service": "Service",
+    "securite": "Safety",
+    "fiabilite_text": "Listings on Ekrilly Real Estate are carefully reviewed for accuracy. Property photos reflect the homes, and our team regularly checks the information to keep it up to date.",
+    "respect_text": "At Ekrilly Real Estate, kindness and respect matter. Discrimination or behavior that disturbs neighbors may result in removal from our platform.",
+    "service_text": "Our team is here to make your experience as smooth as possible. Please contact us if you have any questions.",
+    "securite_text": "Your safety is our priority. Every property must meet our safety standards, and user feedback helps us verify that they are followed. We also offer home-safety workshops for our hosts."
+  },
+  "collapse": {
+    "description": "Description",
+    "equipments": "Amenities"
+  },
+  "listing": {
+    "priceLabel": "Price",
+    "loading": "Loading property details...",
+    "loadError": "Could not load property details. Please try again.",
+    "hostImageAlt": "Property host profile photo",
+    "carouselPrevious": "Show previous images",
+    "carouselNext": "Show next images",
+    "carouselImageAlt": "Property interior",
+    "reservation": {
+      "title": "Reserve this property",
+      "loginRequired": "Please sign in to make a reservation.",
+      "dateIn": "Check-in date",
+      "dateOut": "Check-out date",
+      "total": "Total",
+      "submit": "Request reservation",
+      "submitting": "Submitting...",
+      "success": "Your reservation request was sent.",
+      "error": "Could not create the reservation. Please try again.",
+      "unavailable": "Reservation details are unavailable. Please try again later.",
+      "ownListing": "You cannot reserve your own property.",
+      "invalidDates": "Choose a future check-in date and a later check-out date."
+    }
+  },
+  "contact": {
+    "phone": "Phone",
+    "email": "Email",
+    "whatsapp": "WhatsApp",
+    "facebook": "Facebook"
+  },
+  "demande": {
+    "title": "Ekrilly Real Estate",
+    "phoneHint": "8 digits, no spaces",
+    "labels": {
+      "nomPrenom": "Full name *",
+      "telephone": "Phone number *",
+      "typeLocation": "Listing type *",
+      "region": "Region in Tunisia *",
+      "typeBien": "Property type *",
+      "budget": "Budget (TND) *",
+      "details": "Additional details"
+    },
+    "options": {
+      "select": "-- Select --",
+      "location_jour": "Daily rental",
+      "location_mois": "Monthly rental",
+      "achat": "For sale",
+      "appartement": "Apartment",
+      "villa": "Villa",
+      "terrain": "Land",
+      "local_commercial": "Commercial property"
+    },
+    "submit": {
+      "sending": "Submitting...",
+      "submit": "Submit request",
+      "success": "Your request was submitted successfully!",
+      "error": "Something went wrong. Please try again."
+    }
+  },
+  "notFound": {
+    "title": "404",
+    "message": "Sorry! The page you requested could not be found.",
+    "back": "Back to the home page"
+  },
+  "admin": {
+    "title": "Requests",
+    "loading": "Loading...",
+    "error": "Error:",
+    "searchPlaceholder": "Search requests...",
+    "total": "Total: {count} requests",
+    "table": {
+      "id": "ID",
+      "name": "Full name",
+      "phone": "Phone",
+      "type": "Type",
+      "region": "Region",
+      "property": "Property",
+      "budget": "Budget (TND)",
+      "date": "Date",
+      "actions": "Actions"
+    },
+    "pagination": {
+      "prev": "Previous",
+      "next": "Next"
+    },
+    "actions": {
+      "view": "View",
+      "delete": "Delete"
+    },
+    "notAvailable": "N/A"
+  },
+  "auth": {
+    "name": "Full name",
+    "email": "Email address",
+    "whatsapp": "WhatsApp (optional)",
+    "type": "Account type",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "logout": "Log out",
+    "login": {
+      "title": "Log in",
+      "subtitle": "Welcome to Ekrilly Real Estate",
+      "button": "Log in",
+      "noAccount": "Don't have an account?",
+      "success": "You have logged in successfully.",
+      "error": "Incorrect email or password."
+    },
+    "register": {
+      "title": "Sign up",
+      "subtitle": "Create your real estate account",
+      "button": "Create account",
+      "hasAccount": "Already have an account?",
+      "passwordMatch": "Passwords do not match.",
+      "exists": "This email address is already registered.",
+      "success": "Your account was created successfully.",
+      "error": "Could not create your account. Please try again."
+    }
+  },
+  "profile": {
+    "title": "My profile",
+    "subtitle": "Your account information",
+    "loading": "Loading profile...",
+    "loadError": "Could not load your profile. Please try again.",
+    "notFound": "User not found.",
+    "name": "Full name",
+    "email": "Email address",
+    "whatsapp": "WhatsApp",
+    "type": "Account type",
+    "notProvided": "Not provided",
+    "reservations": {
+      "title": "My reservations",
+      "clientTitle": "Reservations I made",
+      "ownerTitle": "Reservations for my properties",
+      "loading": "Loading reservations...",
+      "loadError": "Could not load reservations. Please try again.",
+      "empty": "No reservations in this list.",
+      "house": "Property",
+      "dateIn": "Check-in",
+      "dateOut": "Check-out",
+      "amount": "Total amount",
+      "status": "Status",
+      "confirmed": "Confirmed – awaiting payment",
+      "pending": "Not confirmed",
+      "accept": "Accept reservation",
+      "accepting": "Accepting...",
+      "acceptError": "Could not accept this reservation. Please try again."
+    },
+    "house": {
+      "title": "Add a property",
+      "subtitle": "Share information about your property.",
+      "description": "Description",
+      "chooseDescription": "Choose a description",
+      "descriptionRequired": "Please choose a description.",
+      "localisation": "Location",
+      "chooseRegion": "Select a region",
+      "mapHint": "Click the map to choose a location. You can drag the marker to adjust it.",
+      "mapLabel": "Location selection map",
+      "locateMe": "Use my current location",
+      "locating": "Finding your location...",
+      "locationSelected": "Location set. You can drag the marker on the map.",
+      "locationUnavailable": "Location unavailable. Allow location access or choose a point on the map.",
+      "locationUnsupported": "This browser does not support geolocation.",
+      "locationPlaceholder": "Select a location on the map",
+      "locationRequired": "Please select a region.",
+      "pricePerNight": "Price per night",
+      "currency": "Currency",
+      "euro": "Euro (EUR)",
+      "usDollar": "US dollar (USD)",
+      "tunisianDinar": "Tunisian dinar (TND)",
+      "images": "Property photos",
+      "imagesHint": "Select one or more images. They will appear here before you submit.",
+      "removeImage": "Remove",
+      "options": "Options / amenities",
+      "wifi": "Wi-Fi",
+      "airConditioning": "Air conditioning",
+      "petsAllowed": "Pets allowed",
+      "submit": "Add property",
+      "saving": "Submitting...",
+      "success": "Your property was added successfully.",
+      "error": "Could not add the property. Please try again.",
+      "cloudinaryConfigError": "Configure your Cloudinary cloud name and unsigned upload preset to upload photos.",
+      "imageUploadError": "Could not upload a photo. Check your Cloudinary configuration and try again."
+    }
+  }
+}

@@ -1,0 +1,250 @@
+[
+  {
+    "id": "7cbb3789",
+    "type":"إيجار يومي",
+    "title": "فيلا كبيرة في قرقنة",
+    "cover": "https://res.cloudinary.com/dqmhtibfm/image/upload/q_auto/f_auto/v1776339937/Design_sans_titre_46_v1kx8y.png",
+   "pictures": [
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/q_auto/f_auto/v1776339937/Design_sans_titre_45_m21r4o.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/q_auto/f_auto/v1776339890/Design_sans_titre_48_mwq290.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/q_auto/f_auto/v1776339884/Design_sans_titre_49_zz5gcd.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/q_auto/f_auto/v1776339882/Design_sans_titre_50_twxiiz.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/q_auto/f_auto/v1776339864/Design_sans_titre_57_m8r2oo.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/q_auto/f_auto/v1776339855/Design_sans_titre_60_s1d2od.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/q_auto/f_auto/v1776339848/Design_sans_titre_54_dx9gsl.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/q_auto/f_auto/v1776339856/Design_sans_titre_59_fzjw6n.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/q_auto/f_auto/v1776339858/Design_sans_titre_58_vrxelq.png"
+    ],
+    "description": "استمتع بإقامة مريحة في منزل كبير، قريب من المرافق والمتاجر.",
+    "host":     {"name":"إكرلي-العقارات","picture":"https://res.cloudinary.com/dqmhtibfm/image/upload/c_scale,w_100/v1745522725/banner_1_bec6ig.png"},
+    "rating": "4",
+    "location": "قرقنة - صفاقس",
+    "equipments": ["حمام","مطبخ مجهز","ثلاجة","غلاية","واي فاي","تلفاز","علاقات","مرافق أساسية"],
+  "tags": ["قرقنة","S+3","منزل كبير"],
+  "price": 1000
+  },
+     {
+    "id": "2139a3216",
+    "type":"إيجار يومي",
+    "title": "شقة رائعة S+1 حي الواحات",
+   "cover": "https://res.cloudinary.com/dqmhtibfm/image/upload/v1761587407/Design_sans_titre_77_k8pob6.png",
+    "pictures": [
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1761587372/Design_sans_titre_76_i4plxu.png" ,
+     "https://res.cloudinary.com/dqmhtibfm/image/upload/v1761587405/Design_sans_titre_78_no6zwy.png" ,
+      "https://res.cloudinary.com/dqmhtibfm/image/upload/v1761587401/Design_sans_titre_81_qutvom.png",
+       "https://res.cloudinary.com/dqmhtibfm/image/upload/v1761587407/Design_sans_titre_79_rvl67w.png",
+        "https://res.cloudinary.com/dqmhtibfm/image/upload/v1761587409/Design_sans_titre_80_zggrdz.png",
+         "https://res.cloudinary.com/dqmhtibfm/image/upload/v1761587404/Design_sans_titre_82_c59abv.png", 
+          "https://res.cloudinary.com/dqmhtibfm/image/upload/v1761587397/Design_sans_titre_85_wdmksq.png",
+        "https://res.cloudinary.com/dqmhtibfm/image/upload/v1761587401/Design_sans_titre_83_susjht.png",
+         "https://res.cloudinary.com/dqmhtibfm/image/upload/v1761587399/Design_sans_titre_84_amkqsi.png"
+    ],
+    "description": "شقة مجهزة بالكامل، قريبة من المواصلات والمتاجر.",
+    "host": {
+      "name": "إكرلي-العقارات",
+      "picture": "https://res.cloudinary.com/dqmhtibfm/image/upload/c_scale,w_100/v1745522725/banner_1_bec6ig.png"
+    },
+    "rating": "5",
+    "location": "تونس - العوينة",
+    "equipments": ["غلاية","حمام","مطبخ مجهز","ثلاجة","واي فاي","تلفاز","علاقات","فرن","ميكروويف","موقف سيارات"],
+  "tags": ["تونس","العوينة","S+1"],
+  "price": 110
+  },
+  
+
+  {
+    "id": "ba55a0c1",
+    "type":"إيجار يومي",
+    "title": "شقة رائعة S+2 حي الواحات",
+    "cover": "https://res.cloudinary.com/dqmhtibfm/image/upload/v1761591230/Design_sans_titre_86_hqeson.png",
+   "pictures": [
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1761591230/Design_sans_titre_86_hqeson.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1761591230/Design_sans_titre_87_hriazp.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1761591228/Design_sans_titre_88_c7zqy6.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1761591224/Design_sans_titre_89_t0ifvh.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1761591224/Design_sans_titre_91_cgv5n9.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1761591227/Design_sans_titre_90_lyjhmu.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1761591223/Design_sans_titre_93_usqt7g.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1761591229/Design_sans_titre_94_ohfcav.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1761591221/Design_sans_titre_92_vgssog.png"
+    ],
+    "description": "استمتع بسحر الحياة في شقة جميلة، قريبة من وسائل النقل والتسوق. الشقة مجهزة بالكامل وتتوفر على موقف سيارات.",
+    "host": {
+      "name": "إكرلي-العقارات",
+      "picture": "https://res.cloudinary.com/dqmhtibfm/image/upload/c_scale,w_100/v1745522725/banner_1_bec6ig.png"
+    },
+    "rating": "5",
+    "location": "تونس - العوينة",
+    "equipments": [
+      "غلاية",
+      "حمام",
+      "مطبخ مجهز",
+      "ثلاجة",
+      "واي فاي",
+      "تلفاز",
+      "علاقات",
+      "فرن",
+      "ميكروويف",
+      "موقف سيارات"
+    ],
+    "tags": [
+      "تونس",
+      "العوينة",
+      "S+2"
+    ],
+    "price": 150
+  },
+  {
+    "id": "ba55a0cc",
+    "type":"إيجار يومي",
+    "title": "شقة رائعة S+2 حي الواحات",
+    "cover": "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746799111/Design_sans_titre_26_ibug4h.png",
+    "pictures": [
+      "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746799111/Design_sans_titre_26_ibug4h.png",
+      "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746799106/Design_sans_titre_27_mhrfxb.png"
+    ],
+    "description": "استمتع بسحر الحياة في شقة جميلة، قريبة من وسائل النقل والتسوق. الشقة مجهزة بالكامل وتتوفر على موقف سيارات.",
+    "host": {
+      "name": "إكرلي-العقارات",
+      "pictures": [
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746799111/Design_sans_titre_26_ibug4h.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746799106/Design_sans_titre_27_mhrfxb.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746799108/Design_sans_titre_29_qqdh7j.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746799104/Design_sans_titre_28_r6dlyv.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746799104/Design_sans_titre_30_pi47jp.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746799106/Design_sans_titre_32_j0ogct.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746799105/Design_sans_titre_31_kgidmm.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746799103/Design_sans_titre_33_lhqb7i.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746799100/Design_sans_titre_34_icvfyc.png"
+    ]
+    },
+    "rating": "5",
+    "location": "تونس - العوينة",
+    "equipments": [
+      "غلاية",
+      "حمام",
+      "مطبخ مجهز",
+      "ثلاجة",
+      "واي فاي",
+      "تلفاز",
+      "علاقات",
+      "فرن",
+      "ميكروويف",
+      "موقف سيارات"
+    ],
+    "tags": [
+      "تونس",
+      "العوينة",
+      "S+2"
+    ],
+    "price": 130
+  },
+  {
+    "id": "2139a317",
+    "type":"إيجار يومي",
+    "title": "شقة رائعة S+1 حي الواحات",
+    "cover": "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746877499/Design_sans_titre_35_cd6n2w.png",
+    "pictures": [
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746877499/Design_sans_titre_35_cd6n2w.png" ,
+     "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746877494/Design_sans_titre_36_cidjlo.png" ,
+      "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746877493/Design_sans_titre_39_ebxgej.png",
+       "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746877504/Design_sans_titre_38_adfotu.png",
+        "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746877492/Design_sans_titre_37_maug7l.png",
+         "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746877497/Design_sans_titre_40_wi4ra8.png"
+    ],
+    "description": "شقة مجهزة بالكامل، قريبة من المواصلات والمتاجر.",
+    "host": {
+      "name": "إكرلي-العقارات",
+      "picture": "https://res.cloudinary.com/dqmhtibfm/image/upload/c_scale,w_100/v1745522725/banner_1_bec6ig.png"
+    },
+    "rating": "5",
+    "location": "تونس - العوينة",
+    "equipments": ["غلاية","حمام","مطبخ مجهز","ثلاجة","واي فاي","تلفاز","علاقات","فرن","ميكروويف","موقف سيارات"],
+  "tags": ["تونس","العوينة","S+1"],
+  "price": 100
+  },
+ 
+ 
+  {
+    "id": "c67ab8a7",
+    "type":"إيجار يومي",
+    "title": "شقة S+1 قرب عيادة شمس",
+    "cover": "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746116258/Design_sans_titre_21_ld1ksu.png",
+     "pictures": [
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746116258/Design_sans_titre_21_ld1ksu.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746116258/Design_sans_titre_22_qorj7d.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746116255/Design_sans_titre_23_uvke9i.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746116259/Design_sans_titre_24_t4fwor.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746116251/Design_sans_titre_25_it6l0w.png"
+    ],
+    "description": "شقة جميلة ومريحة، مثالية للإقامة القريبة من الخدمات.",
+    "host": {"name":"إكرلي-العقارات","picture":"https://res.cloudinary.com/dqmhtibfm/image/upload/c_scale,w_100/v1745522725/banner_1_bec6ig.png"},
+    "rating": "5",
+    "location": "تونس، صفاقس",
+    "equipments": ["مرافق أساسية","ميكروويف","دش إيطالي","ثلاجة","واي فاي"],
+    "tags": ["صفاقس","S+1","شقة"],
+    "price": 85
+  },
+  {
+    "id": "b9123946",
+    "type":"إيجار يومي",
+    "title": "شقة رائعة S+2 قرب عيادة شمس",
+    "cover": "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746099818/Design_sans_titre_16_dwg0vr.png",
+  "pictures": [
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746116258/Design_sans_titre_21_ld1ksu.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746116258/Design_sans_titre_22_qorj7d.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746116255/Design_sans_titre_23_uvke9i.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746116259/Design_sans_titre_24_t4fwor.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746116251/Design_sans_titre_25_it6l0w.png"
+    ],
+    "description": "شقة مجهزة وتوفر وسائل الراحة الأساسية وموقف سيارات.",
+    "host": {"name":"إكرلي-العقارات","picture":"https://res.cloudinary.com/dqmhtibfm/image/upload/c_scale,w_100/v1745522725/banner_1_bec6ig.png"},
+    "rating": "4",
+    "location": "تونس، صفاقس",
+    "equipments": ["موقف سيارات","مجفف شعر","غسالة","واي فاي","مطبخ مجهز","تلفاز"],
+  "tags": ["صفاقس","S+2","شقة"],
+  "price": 110
+  },
+  {
+    "id": "2cf259e1",
+    "type":"إيجار يومي",
+    "title": "S+1 فخم",
+    "cover": "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746035912/Design_sans_titre_1_vo79b8.png",
+    "pictures": [
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746035949/Design_sans_titre_2_aaxdl7.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746035912/Design_sans_titre_1_vo79b8.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746036151/Design_sans_titre_4_jxqom5.png"
+    ],
+    "description": "S+1 فخم في العوينة حي الواحات",
+    "host": {"name":"إكرلي-العقارات","picture":"https://res.cloudinary.com/dqmhtibfm/image/upload/c_scale,w_100/v1745522725/banner_1_bec6ig.png"},
+    "rating": "4",
+    "location": "تونس - العوينة",
+    "equipments": ["كنبة قابلة للطي","فرن","مجفف شعر","واي فاي"],
+  "tags": ["العوينة","استوديو","S+1"],
+  "price": 95
+  },
+  {
+    "id": "7cbb378e",
+    "type":"إيجار يومي",
+    "title": "فيلا كبيرة في قرقنة",
+    "cover": "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746041720/Design_sans_titre_9_jaw5hj.png",
+   "pictures": [
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746041720/Design_sans_titre_9_jaw5hj.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746039316/Design_sans_titre_13_ymdz8l.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746039403/Design_sans_titre_8_klkbjk.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746039381/Design_sans_titre_7_c6rrtk.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746039295/Design_sans_titre_10_quisdq.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746041283/Design_sans_titre_5_revcot.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746039317/Design_sans_titre_12_bwmgun.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746041747/Design_sans_titre_14_eaxmxd.png",
+    "https://res.cloudinary.com/dqmhtibfm/image/upload/v1746039439/Design_sans_titre_6_dbmboq.png"
+    ],
+    "description": "استمتع بإقامة مريحة في منزل كبير، قريب من المرافق والمتاجر.",
+    "host": {"name":"إكرلي-العقارات","picture":"https://res.cloudinary.com/dqmhtibfm/image/upload/c_scale,w_100/v1745522725/banner_1_bec6ig.png"},
+    "rating": "4",
+    "location": "قرقنة - صفاقس",
+    "equipments": ["حمام","مطبخ مجهز","ثلاجة","غلاية","واي فاي","تلفاز","علاقات","مرافق أساسية"],
+  "tags": ["قرقنة","S+3","منزل كبير"],
+  "price": 150
+  }
+]

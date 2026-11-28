@@ -1,0 +1,14 @@
+[
+  {
+    "name_fr": "Utilisateur Démo",
+    "name_ar": "مستخدم تجريبي",
+    "email": "demo@ekrilly.com",
+    "password": "123456"
+  },
+  {
+    "name_fr": "Utilisateur Démo arabe",
+    "name_ar": "مستخدم تجريبي عربي",
+    "email": "demo-ar@ekrilly.com",
+    "password": "123456"
+  }
+]

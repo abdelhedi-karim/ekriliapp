@@ -1,0 +1,144 @@
+.housing-detail-component {
+    padding-inline: 20px;
+
+    .housing-owner-info {
+        padding-block: 15px 13px;
+
+        .housing-info {
+            h1 {
+                color: $red;
+                font-size: 18px;
+                font-weight: 500;
+                padding-bottom: 5px;
+            }
+
+            h2 {
+                color: $red;
+                font-size: 14px;
+            }
+
+            .tags {
+                display: flex;
+                list-style: none;
+                width: 100%;
+                margin: 10px 0 16px 0;
+
+                li {
+                    background-color: $red;
+                    color: $white;
+                    margin-right: 10px;
+                    border-radius: 5px;
+                    font-size: 10px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 3px 3%;
+                    text-align: center;
+
+                    &:last-child {
+                        margin-right: 0;
+                    }
+                }
+            }
+        }
+
+        .owner-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            .owner-profile {
+                display: flex;
+                align-items: center;
+
+                p {
+                    width: 93px;
+                    padding-right: 10px;
+                    font-size: 0.75rem;
+                    text-align: right;
+                    color: $red;
+                }
+
+                img {
+                    border-radius: 50%;
+                    width: 32px;
+                    height: auto;
+                }
+            }
+        }
+    }
+
+    .collapse-housing-detail {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+}
+@media only screen and (min-width: 1440px) {
+    article.housing-detail-component {
+        margin: 0 0 23px 0;
+    }
+}
+
+@media only screen and (min-width: 1024px) {
+    .housing-detail-component {
+        padding: 12px 0 0 0;
+        margin: 0 20px 23px 20px;
+
+        .housing-owner-info {
+            display: flex;
+            justify-content: space-between;
+            padding-block: 24px;
+
+            .housing-info {
+                h1 {
+                    font-size: 36px;
+                }
+        
+                h2 {
+                    font-size: 18px;
+                }
+        
+                .tags {
+                    li {
+                        font-size: 14px;
+                        border-radius: 25px;
+                    }
+                }
+            }
+
+            .owner-info {
+                display: flex;
+                align-items: flex-end;
+                justify-content: space-between;
+                flex-direction: column-reverse;
+
+                .owner-profile {
+                    p {
+                        font-size: 18px;
+                    }
+
+                    img {
+                        width: 64px;
+                    }
+                }
+            }
+        }
+
+        .collapse-housing-detail {
+            flex-direction: row;
+            align-items: flex-start;
+
+            .collapse-container {
+                margin-bottom: 0;
+                margin-right: 76px;
+
+                &:last-child {
+                    margin-right: 0;
+                }
+            }
+        }
+    }
+}

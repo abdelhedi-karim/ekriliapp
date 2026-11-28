@@ -1,0 +1,86 @@
+.card-container {
+    margin-inline:20px;
+    margin-bottom: 27px;
+
+    .card-bloc-item {
+        position: relative;
+        width: 100%;
+        margin-bottom: 20px;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        a {
+            display: flex;
+            align-items: flex-end;
+            height: 255px;
+            width: 100%;
+
+            &:before {
+                content: "";
+                position: absolute;
+                width: 100%;
+                height: 50%;
+                background-image: $gradientOverlay;
+                border-radius: 0 0 10px 10px;
+            }
+        }
+
+        .card-title {
+            position: absolute;
+            width: 100%;
+            border-radius: 0 0 10px 10px;
+
+            h2 {
+                font-size: 18px;
+                margin: 15px 19px;
+                color: $white;
+            }
+        }
+
+        img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+    }
+
+}
+
+/* Default: 3 columns vertical layout */
+.locations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    width: 100%;
+}
+
+.locations-grid .card-bloc-item {
+    width: 100%;
+}
+
+/* Small mobile: 1 column */
+@media only screen and (max-width: 640px) {
+    .locations-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+/* Medium mobile/tablet: 2 columns */
+@media only screen and (min-width: 641px) and (max-width: 1023px) {
+    .locations-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+/* Desktop: 3 columns */
+@media only screen and (min-width: 1024px) {
+    .locations-grid {
+        gap: 30px;
+        align-items: start;
+    }
+}
