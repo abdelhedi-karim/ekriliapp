@@ -155,11 +155,7 @@ const HousingDetail = () => {
                         currency={logement.currency}
                       />
                     )}
-                    <ul className='tags'>
-                        {logement?.tags.map((item, i) => (
-                            <li key={i}>{item}</li>
-                        ))}
-                    </ul>
+                   
                 </div>
                 {logement?.host && (
                     <div className='owner-info'>
