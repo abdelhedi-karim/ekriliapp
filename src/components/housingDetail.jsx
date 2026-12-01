@@ -71,7 +71,7 @@ const HousingDetail = () => {
                     if (isActive) navigate('/404');
                     return;
                 }
-                if (isActive) setLogement(mapHouseToListing(house, lang));
+                if (isActive) setLogement(mapHouseToListing(house, lang, t));
             } catch (error) {
                 console.error('Failed to load house:', error);
                 if (isActive) setLoadError(true);
@@ -82,7 +82,7 @@ const HousingDetail = () => {
         return () => {
             isActive = false;
         };
-    }, [id, navigate, lang]);
+    }, [id, navigate, lang, t]);
 
     if (loadError) {
         return <p role="alert">{t('listing.loadError')}</p>;

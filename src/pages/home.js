@@ -49,8 +49,8 @@ export default function Home() {
   }, []);
 
   const Logements = useMemo(
-    () => houses.map((house) => mapHouseToListing(house, lang)),
-    [houses, lang]
+    () => houses.map((house) => mapHouseToListing(house, lang, t)),
+    [houses, lang, t]
   );
   const normalizedSearchTerm = filters.searchTerm.trim().toLowerCase();
 
