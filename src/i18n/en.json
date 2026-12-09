@@ -81,6 +81,12 @@
       "loginRequired": "Please sign in to make a reservation.",
       "dateIn": "Check-in date",
       "dateOut": "Check-out date",
+      "paymentMethod": "Payment method",
+      "paymentOptions": {
+        "westernUnion": "Western Union",
+        "wafaCash": "Wafa Cash",
+        "hawala": "Hawala"
+      },
       "total": "Total",
       "submit": "Request reservation",
       "submitting": "Submitting...",
@@ -208,12 +214,16 @@
       "dateIn": "Check-in",
       "dateOut": "Check-out",
       "amount": "Total amount",
+      "paymentMethod": "Payment method",
       "status": "Status",
       "confirmed": "Confirmed – awaiting payment",
       "pending": "Not confirmed",
+      "rejected": "Rejected",
       "accept": "Accept reservation",
       "accepting": "Accepting...",
-      "acceptError": "Could not accept this reservation. Please try again."
+      "reject": "Reject reservation",
+      "rejecting": "Rejecting...",
+      "actionError": "Could not update this reservation. Please try again."
     },
     "house": {
       "title": "Add a property",

@@ -45,6 +45,7 @@ const HousingDetail = () => {
     const [currentUser] = useState(getStoredUser);
     const [dateIn, setDateIn] = useState('');
     const [dateOut, setDateOut] = useState('');
+    const [paymentMethod, setPaymentMethod] = useState('');
     const [reservationMessage, setReservationMessage] = useState('');
     const [isBooking, setIsBooking] = useState(false);
     const { lang, t } = useTranslation();
@@ -125,10 +126,12 @@ const HousingDetail = () => {
                 date_out: dateOut,
                 montant: Number(total.toFixed(2)),
                 confirme: false,
+                mode_paiement: paymentMethod,
             });
             setReservationMessage(t('listing.reservation.success'));
             setDateIn('');
             setDateOut('');
+            setPaymentMethod('');
         } catch (error) {
             const serverError = error.response?.data?.error;
             setReservationMessage(
@@ -214,6 +217,26 @@ const HousingDetail = () => {
                             onChange={(event) => setDateOut(event.target.value)}
                             required
                         />
+                        <fieldset className="reservation-payment-options">
+                            <legend>{t('listing.reservation.paymentMethod')}</legend>
+                            {[
+                                ['Western Union', 'westernUnion'],
+                                ['Wafa Cash', 'wafaCash'],
+                                ['Hawala', 'hawala'],
+                            ].map(([method, translationKey]) => (
+                                <label key={method}>
+                                    <input
+                                        type="radio"
+                                        name="reservation-payment-method"
+                                        value={method}
+                                        checked={paymentMethod === method}
+                                        onChange={() => setPaymentMethod(method)}
+                                        required
+                                    />
+                                    {t(`listing.reservation.paymentOptions.${translationKey}`)}
+                                </label>
+                            ))}
+                        </fieldset>
                         {nightCount > 0 && Number.isFinite(total) && (
                             <p className="reservation-total">
                                 {t('listing.reservation.total')}: {formatCurrency(total, reservationCurrency, lang)}

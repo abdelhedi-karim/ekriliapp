@@ -21,8 +21,8 @@ const ReservationSection = ({
   error,
   t,
   canAcceptReservations = false,
-  onAcceptReservation,
-  acceptingReservationId,
+  onReservationAction,
+  reservationAction,
   reservationActionErrorId,
 }) => (
   <section className="profile-reservation-section">
@@ -53,35 +53,53 @@ const ReservationSection = ({
                 <dd>{reservation.montant ?? t('profile.notProvided')}</dd>
               </div>
               <div>
+                <dt>{t('profile.reservations.paymentMethod')}</dt>
+                <dd>{reservation.mode_paiement || t('profile.notProvided')}</dd>
+              </div>
+              <div>
                 <dt>{t('profile.reservations.status')}</dt>
                 <dd>
                   <span
                     className={`profile-reservation-status ${
-                      reservation.confirme === true ? 'is-confirmed' : 'is-pending'
+                      reservation.rejected === true
+                        ? 'is-rejected'
+                        : reservation.confirme === true ? 'is-confirmed' : 'is-pending'
                     }`}
                   >
-                    {reservation.confirme === true
-                      ? t('profile.reservations.confirmed')
-                      : t('profile.reservations.pending')}
+                    {reservation.rejected === true
+                      ? t('profile.reservations.rejected')
+                      : reservation.confirme === true
+                        ? t('profile.reservations.confirmed')
+                        : t('profile.reservations.pending')}
                   </span>
                 </dd>
               </div>
             </dl>
-            {canAcceptReservations && reservation.confirme !== true && (
+            {canAcceptReservations && reservation.confirme !== true && reservation.rejected !== true && (
               <>
                 <button
                   className="profile-reservation-accept-button"
                   type="button"
-                  onClick={() => onAcceptReservation(reservation.id)}
-                  disabled={acceptingReservationId !== null}
+                  onClick={() => onReservationAction(reservation.id, 'accept')}
+                  disabled={reservationAction !== null}
                 >
-                  {acceptingReservationId === String(reservation.id)
+                  {reservationAction?.id === String(reservation.id) && reservationAction.type === 'accept'
                     ? t('profile.reservations.accepting')
                     : t('profile.reservations.accept')}
                 </button>
+                <button
+                  className="profile-reservation-reject-button"
+                  type="button"
+                  onClick={() => onReservationAction(reservation.id, 'reject')}
+                  disabled={reservationAction !== null}
+                >
+                  {reservationAction?.id === String(reservation.id) && reservationAction.type === 'reject'
+                    ? t('profile.reservations.rejecting')
+                    : t('profile.reservations.reject')}
+                </button>
                 {reservationActionErrorId === String(reservation.id) && (
                   <p className="auth-message" role="alert">
-                    {t('profile.reservations.acceptError')}
+                    {t('profile.reservations.actionError')}
                   </p>
                 )}
               </>
@@ -103,7 +121,7 @@ const Profile = () => {
   const [reservations, setReservations] = useState([]);
   const [reservationsError, setReservationsError] = useState(false);
   const [areReservationsLoading, setAreReservationsLoading] = useState(true);
-  const [acceptingReservationId, setAcceptingReservationId] = useState(null);
+  const [reservationAction, setReservationAction] = useState(null);
   const [reservationActionErrorId, setReservationActionErrorId] = useState(null);
   const [isAddHouseFormOpen, setIsAddHouseFormOpen] = useState(false);
   const [houses, setHouses] = useState([]);
@@ -116,22 +134,23 @@ const Profile = () => {
     navigate('/login', { replace: true });
   };
 
-  const handleAcceptReservation = async (reservationId) => {
+  const handleReservationAction = async (reservationId, action) => {
     const reservationKey = String(reservationId);
-    setAcceptingReservationId(reservationKey);
+    setReservationAction({ id: reservationKey, type: action });
     setReservationActionErrorId(null);
 
     try {
-      await api.patch(`/api/reservations/${encodeURIComponent(reservationKey)}`, { confirme: true });
+      const update = action === 'accept' ? { confirme: true } : { rejected: true };
+      await api.patch(`/api/reservations/${encodeURIComponent(reservationKey)}`, update);
       setReservations((currentReservations) => currentReservations.map((reservation) => (
         String(reservation.id) === reservationKey
-          ? { ...reservation, confirme: true }
+          ? { ...reservation, ...update }
           : reservation
       )));
     } catch {
       setReservationActionErrorId(reservationKey);
     } finally {
-      setAcceptingReservationId(null);
+      setReservationAction(null);
     }
   };
 
@@ -281,8 +300,8 @@ const Profile = () => {
                 error={reservationsError}
                 t={t}
                 canAcceptReservations
-                onAcceptReservation={handleAcceptReservation}
-                acceptingReservationId={acceptingReservationId}
+                onReservationAction={handleReservationAction}
+                reservationAction={reservationAction}
                 reservationActionErrorId={reservationActionErrorId}
               />
             )}

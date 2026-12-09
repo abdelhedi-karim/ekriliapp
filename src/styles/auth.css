@@ -72,6 +72,18 @@
   cursor: pointer;
 }
 .profile-reservation-accept-button:disabled { cursor: wait; opacity: 0.7; }
+.profile-reservation-reject-button {
+  margin: 12px 0 0 8px;
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 14px;
+  background: #666;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.profile-reservation-reject-button:disabled { cursor: wait; opacity: 0.7; }
 .profile-details { margin: 0; }
 .profile-reservations {
   margin-top: 28px;
@@ -186,6 +198,7 @@
 }
 .profile-reservation-status.is-pending { background: #fff3cd; color: #856404; }
 .profile-reservation-status.is-confirmed { background: #fff3cd; color: #856404; }
+.profile-reservation-status.is-rejected { background: #f8d7da; color: #842029; }
 .profile-row {
   display: grid;
   grid-template-columns: minmax(120px, 0.7fr) 1.3fr;
@@ -205,6 +218,16 @@
 }
 .reservation-section { max-width: 520px; margin-inline: auto; }
 .reservation-total { margin-top: 16px; color: #333; font-weight: 700; }
+.reservation-payment-options {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 12px;
+  border: 1px solid rgba(255, 96, 96, 0.2);
+  border-radius: 9px;
+}
+.reservation-payment-options label { display: flex; align-items: center; gap: 8px; }
+.reservation-payment-options input { width: auto; margin: 0; }
 .add-house-heading { margin-bottom: 16px; }
 .add-house-heading h2 { color: #ff6060; font-size: 1.4rem; }
 .add-house-heading p { color: #777; margin-top: 6px; }

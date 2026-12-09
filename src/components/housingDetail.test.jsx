@@ -64,6 +64,7 @@ test('creates a reservation using the signed-in user and listing data', async ()
   const dateOut = screen.getByLabelText('Check-out date');
   fireEvent.change(dateIn, { target: { value: localDateOffset(1) } });
   fireEvent.change(dateOut, { target: { value: localDateOffset(3) } });
+  fireEvent.click(screen.getByLabelText('Western Union'));
   fireEvent.click(screen.getByRole('button', { name: 'Request reservation' }));
 
   await waitFor(() => expect(api.post).toHaveBeenCalledWith('/api/reservations', {
@@ -74,6 +75,7 @@ test('creates a reservation using the signed-in user and listing data', async ()
     date_out: localDateOffset(3),
     montant: 251,
     confirme: false,
+    mode_paiement: 'Western Union',
   }));
   expect(await screen.findByRole('status')).toHaveTextContent('Your reservation request was sent.');
 });
@@ -83,4 +85,14 @@ test('asks guests to sign in before reserving', async () => {
 
   expect(await screen.findByText('Please sign in to make a reservation.')).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Log in' })).toHaveAttribute('href', '/login');
+});
+
+test('translates the payment choices when Arabic is selected', async () => {
+  localStorage.setItem('lang', 'ar');
+  localStorage.setItem('ekrilly_current_user', JSON.stringify({ id: 9 }));
+  renderHousingDetail();
+
+  expect(await screen.findByLabelText('ويسترن يونيون')).toBeInTheDocument();
+  expect(screen.getByLabelText('وفاء كاش')).toBeInTheDocument();
+  expect(screen.getByLabelText('حوالة')).toBeInTheDocument();
 });

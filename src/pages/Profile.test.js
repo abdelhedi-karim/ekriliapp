@@ -94,6 +94,23 @@ test('allows the owner to accept a pending reservation', async () => {
   expect(within(reservationCard).queryByRole('button', { name: 'Accept reservation' })).not.toBeInTheDocument();
 });
 
+test('allows the owner to reject a pending reservation', async () => {
+  renderProfile();
+
+  const ownerSection = (await screen.findByRole('heading', { name: 'Reservations for my properties' })).parentElement;
+  const pendingReservation = await within(ownerSection).findByText('Property #104');
+  const reservationCard = pendingReservation.closest('li');
+
+  fireEvent.click(within(reservationCard).getByRole('button', { name: 'Reject reservation' }));
+
+  await waitFor(() => {
+    expect(api.patch).toHaveBeenCalledWith('/api/reservations/4', { rejected: true });
+    expect(within(reservationCard).getByText('Rejected')).toBeInTheDocument();
+  });
+  expect(within(reservationCard).queryByRole('button', { name: 'Accept reservation' })).not.toBeInTheDocument();
+  expect(within(reservationCard).queryByRole('button', { name: 'Reject reservation' })).not.toBeInTheDocument();
+});
+
 test('opens the add-house form from a button shown only to property owners', async () => {
   api.get.mockImplementation((path) => {
     if (path === '/api/users/7') {

@@ -81,6 +81,12 @@
       "loginRequired": "Connectez-vous pour effectuer une réservation.",
       "dateIn": "Date d’arrivée",
       "dateOut": "Date de départ",
+      "paymentMethod": "Mode de paiement",
+      "paymentOptions": {
+        "westernUnion": "Western Union",
+        "wafaCash": "Wafa Cash",
+        "hawala": "Hawala"
+      },
       "total": "Total",
       "submit": "Demander une réservation",
       "submitting": "Envoi en cours...",
@@ -208,12 +214,16 @@
       "dateIn": "Arrivée",
       "dateOut": "Départ",
       "amount": "Montant total",
+      "paymentMethod": "Mode de paiement",
       "status": "Statut",
       "confirmed": "Confirmée en attente de paiement",
       "pending": "Non confirmée",
+      "rejected": "Refusée",
       "accept": "Accepter la réservation",
       "accepting": "Acceptation...",
-      "acceptError": "Impossible d’accepter cette réservation. Veuillez réessayer."
+      "reject": "Refuser la réservation",
+      "rejecting": "Refus en cours...",
+      "actionError": "Impossible de modifier cette réservation. Veuillez réessayer."
     },
     "house": {
       "title": "Ajouter un logement",
