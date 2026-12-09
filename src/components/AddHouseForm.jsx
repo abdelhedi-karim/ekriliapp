@@ -12,6 +12,25 @@ const initialForm = {
   ...Object.fromEntries(amenities.map(({ key }) => [key, false])),
 };
 
+const houseDescriptions = ['s0', 's1', 's2', 's3'];
+
+const createFormForHouse = (house) => {
+  const selectedOptions = new Set(
+    (Array.isArray(house?.options) ? house.options : [])
+      .map((option) => (typeof option === 'string' ? option : option?.key))
+      .filter(Boolean)
+  );
+
+  return {
+    ...initialForm,
+    description: house?.description || '',
+    localisation: house?.localisation || '',
+    price: house?.price ?? '',
+    currency: ['EUR', 'USD', 'TND'].includes(house?.currency) ? house.currency : 'TND',
+    ...Object.fromEntries(amenities.map(({ key }) => [key, selectedOptions.has(key)])),
+  };
+};
+
 const uploadImage = async (image) => {
   const cloudName = process.env.REACT_APP_CLOUDINARY_CLOUD_NAME || 'dqmhtibfm';
   const uploadPreset = process.env.REACT_APP_CLOUDINARY_UPLOAD_PRESET || 'ekrilly_unsigned';
@@ -36,10 +55,14 @@ const uploadImage = async (image) => {
   return result.secure_url;
 };
 
-const AddHouseForm = ({ ownerId }) => {
+const AddHouseForm = ({ ownerId, house, onSave, onSuccess, onCancel }) => {
   const { lang, t } = useTranslation();
-  const [form, setForm] = useState(initialForm);
+  const isEditing = Boolean(house);
+  const [form, setForm] = useState(() => createFormForHouse(house));
   const [images, setImages] = useState([]);
+  const [existingImages, setExistingImages] = useState(() => (
+    Array.isArray(house?.imgs) ? house.imgs.filter((image) => typeof image === 'string') : []
+  ));
   const imageInputRef = useRef(null);
   const [imagePreviews, setImagePreviews] = useState([]);
   const [message, setMessage] = useState('');
@@ -71,6 +94,17 @@ const AddHouseForm = ({ ownerId }) => {
       return;
     }
 
+    const price = Number(form.price);
+    if (!form.price || !Number.isFinite(price) || price < 0) {
+      setMessage(t('profile.house.priceInvalid'));
+      return;
+    }
+
+    if (isEditing && typeof onSave !== 'function') {
+      setMessage(t('profile.house.error'));
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
@@ -79,19 +113,28 @@ const AddHouseForm = ({ ownerId }) => {
         .filter(({ key }) => form[key])
         .map(({ key, ar, fr, en }) => ({ key, ar, fr, en }));
 
-      await api.post('/api/houses', {
+      const payload = {
         owner_id: ownerId,
         description: form.description,
         localisation: form.localisation,
-        price: Number(form.price),
+        price,
         currency: form.currency,
-        imgs: imageUrls,
+        imgs: [...existingImages, ...imageUrls],
         options,
-      });
-      setForm(initialForm);
-      setImages([]);
-      if (imageInputRef.current) imageInputRef.current.value = '';
-      setMessage(t('profile.house.success'));
+      };
+      const data = isEditing
+        ? await onSave(payload)
+        : (await api.post('/api/houses', payload)).data;
+
+      if (isEditing) {
+        onSuccess?.({ ...house, ...payload, ...data });
+      } else {
+        setForm(initialForm);
+        setImages([]);
+        if (imageInputRef.current) imageInputRef.current.value = '';
+        onSuccess?.(data);
+      }
+      setMessage(t(isEditing ? 'profile.house.editSuccess' : 'profile.house.success'));
       setIsSuccess(true);
     } catch (error) {
       if (error.message === 'cloudinary-config') {
@@ -110,10 +153,10 @@ const AddHouseForm = ({ ownerId }) => {
   return (
     <section className="add-house">
       <div className="add-house-heading">
-        <h2>{t('profile.house.title')}</h2>
-        <p>{t('profile.house.subtitle')}</p>
+        <h2>{t(isEditing ? 'profile.house.editTitle' : 'profile.house.title')}</h2>
+        <p>{t(isEditing ? 'profile.house.editSubtitle' : 'profile.house.subtitle')}</p>
       </div>
-      <form className="auth-form" onSubmit={submit}>
+      <form className="auth-form" onSubmit={submit} noValidate>
         <label htmlFor="house-description">{t('profile.house.description')}</label>
         <select
           id="house-description"
@@ -122,7 +165,10 @@ const AddHouseForm = ({ ownerId }) => {
           required
         >
           <option value="">{t('profile.house.chooseDescription')}</option>
-          {['s0', 's1', 's2', 's3'].map((description) => (
+          {form.description && !houseDescriptions.includes(form.description) && (
+            <option value={form.description}>{form.description}</option>
+          )}
+          {houseDescriptions.map((description) => (
             <option key={description} value={description}>{description}</option>
           ))}
         </select>
@@ -147,7 +193,7 @@ const AddHouseForm = ({ ownerId }) => {
           min="0"
           step="0.01"
           value={form.price}
-          onChange={(event) => setForm({ ...form, price: event.target.value })}
+          onChange={(event) => setForm((current) => ({ ...current, price: event.target.value }))}
           required
         />
 
@@ -174,10 +220,23 @@ const AddHouseForm = ({ ownerId }) => {
           aria-describedby="house-images-hint"
         />
         <small id="house-images-hint" className="add-house-hint">{t('profile.house.imagesHint')}</small>
-        {imagePreviews.length > 0 && (
+        {(existingImages.length > 0 || imagePreviews.length > 0) && (
           <div className="house-image-previews">
+            {existingImages.map((url, index) => (
+              <div className="house-image-preview" key={`existing-${url}-${index}`}>
+                <img src={url} alt={`${t('profile.house.images')} ${index + 1}`} />
+                <button
+                  type="button"
+                  className="house-image-remove"
+                  onClick={() => setExistingImages((current) => current.filter((_, imageIndex) => imageIndex !== index))}
+                  aria-label={`${t('profile.house.removeImage')} ${index + 1}`}
+                >
+                  &times;
+                </button>
+              </div>
+            ))}
             {imagePreviews.map((preview, index) => (
-              <div className="house-image-preview" key={`${preview.name}-${index}`}>
+              <div className="house-image-preview" key={`new-${preview.name}-${index}`}>
                 <img src={preview.url} alt={preview.name} />
                 <button
                   type="button"
@@ -223,9 +282,18 @@ const AddHouseForm = ({ ownerId }) => {
           ))}
         </fieldset>
 
-        <button className="auth-submit" type="submit" disabled={isSubmitting}>
-          {isSubmitting ? t('profile.house.saving') : t('profile.house.submit')}
-        </button>
+        <div className="house-form-actions">
+          {isEditing && (
+            <button className="house-cancel-button" type="button" onClick={onCancel} disabled={isSubmitting}>
+              {t('profile.house.cancel')}
+            </button>
+          )}
+          <button className="auth-submit" type="submit" disabled={isSubmitting}>
+            {isSubmitting
+              ? t(isEditing ? 'profile.house.editSaving' : 'profile.house.saving')
+              : t(isEditing ? 'profile.house.editSubmit' : 'profile.house.submit')}
+          </button>
+        </div>
       </form>
       {message && (
         <p className={`auth-message${isSuccess ? ' add-house-success' : ''}`} role={isSuccess ? 'status' : 'alert'}>

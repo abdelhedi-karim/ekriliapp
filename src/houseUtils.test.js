@@ -1,5 +1,7 @@
 import { mapHouseToListing } from './houseUtils';
 import arabic from './i18n/ar.json';
+import english from './i18n/en.json';
+import french from './i18n/fr.json';
 
 test('maps database houses and selects the amenity label for the active language', () => {
   const listing = mapHouseToListing({
@@ -46,8 +48,8 @@ test('translates Tunisian region names for Arabic listings', () => {
   expect(listing.displayLocation).toBe('تونس');
 });
 
-test('translates house types only in Arabic listings', () => {
-  const translate = (key) => key.split('.').reduce((value, part) => value[part], arabic);
+test('translates house types for all supported listing languages', () => {
+  const translate = (translations, key) => key.split('.').reduce((value, part) => value[part], translations);
   const house = {
     description: 's2',
     localisation: 'Tunis',
@@ -55,10 +57,12 @@ test('translates house types only in Arabic listings', () => {
     options: [],
   };
 
-  const arabicListing = mapHouseToListing(house, 'ar', translate);
-  const englishListing = mapHouseToListing(house, 'en', translate);
+  const arabicListing = mapHouseToListing(house, 'ar', (key) => translate(arabic, key));
+  const englishListing = mapHouseToListing(house, 'en', (key) => translate(english, key));
+  const frenchListing = mapHouseToListing(house, 'fr', (key) => translate(french, key));
 
   expect(arabicListing.title).toBe('غرفتين و صالة');
   expect(arabicListing.description).toBe('غرفتين و صالة');
-  expect(englishListing.title).toBe('s2');
+  expect(englishListing.title).toBe('Two bedrooms and living room');
+  expect(frenchListing.title).toBe('Deux chambres et un salon');
 });

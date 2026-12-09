@@ -5,17 +5,9 @@ import { useTranslation } from '../i18n/LanguageProvider';
 import '../styles/auth.css';
 import api from '../api';
 import AddHouseForm from '../components/AddHouseForm';
-
-const getStoredUserId = () => {
-  try {
-    const user = JSON.parse(localStorage.getItem('ekrilly_current_user') || 'null');
-    return user?.id === undefined || user.id === null || user.id === ''
-      ? null
-      : String(user.id);
-  } catch {
-    return null;
-  }
-};
+import LocationCard from '../components/locationCard';
+import { mapHouseToListing } from '../houseUtils';
+import { getStoredUserId } from '../userUtils';
 
 const isPropertyOwner = (profile) => {
   const type = String(profile?.type || '').trim().toLowerCase();
@@ -102,7 +94,7 @@ const ReservationSection = ({
 );
 
 const Profile = () => {
-  const { t } = useTranslation();
+  const { lang, t } = useTranslation();
   const navigate = useNavigate();
   const [userId] = useState(getStoredUserId);
   const [profile, setProfile] = useState(null);
@@ -113,6 +105,11 @@ const Profile = () => {
   const [areReservationsLoading, setAreReservationsLoading] = useState(true);
   const [acceptingReservationId, setAcceptingReservationId] = useState(null);
   const [reservationActionErrorId, setReservationActionErrorId] = useState(null);
+  const [isAddHouseFormOpen, setIsAddHouseFormOpen] = useState(false);
+  const [houses, setHouses] = useState([]);
+  const [housesError, setHousesError] = useState(false);
+  const [areHousesLoading, setAreHousesLoading] = useState(false);
+  const profileIsOwner = isPropertyOwner(profile);
 
   const handleLogout = () => {
     localStorage.removeItem('ekrilly_current_user');
@@ -161,6 +158,30 @@ const Profile = () => {
   }, [userId]);
 
   useEffect(() => {
+    if (!userId || !profileIsOwner) return undefined;
+
+    let isActive = true;
+    setAreHousesLoading(true);
+    api.get('/api/houses')
+      .then(({ data }) => {
+        if (!Array.isArray(data)) {
+          throw new Error('Invalid houses response');
+        }
+        if (isActive) setHouses(data);
+      })
+      .catch(() => {
+        if (isActive) setHousesError(true);
+      })
+      .finally(() => {
+        if (isActive) setAreHousesLoading(false);
+      });
+
+    return () => {
+      isActive = false;
+    };
+  }, [userId, profileIsOwner]);
+
+  useEffect(() => {
     if (!userId) return undefined;
 
     let isActive = true;
@@ -191,7 +212,9 @@ const Profile = () => {
   const ownerReservations = reservations.filter(
     (reservation) => String(reservation.user_owner_id) === userId
   );
-  const profileIsOwner = isPropertyOwner(profile);
+  const userHouses = houses.filter(
+    (house) => house && String(house.owner_id) === userId
+  );
 
   return (
     <Layout>
@@ -225,7 +248,20 @@ const Profile = () => {
                   <dd>{profile.type || t('profile.notProvided')}</dd>
                 </div>
               </dl>
-              {isPropertyOwner(profile) && <AddHouseForm ownerId={userId} />}
+              {isPropertyOwner(profile) && (
+                <>
+                  {!isAddHouseFormOpen && (
+                    <button
+                      className="auth-submit"
+                      type="button"
+                      onClick={() => setIsAddHouseFormOpen(true)}
+                    >
+                      {t('profile.house.title')}
+                    </button>
+                  )}
+                  {isAddHouseFormOpen && <AddHouseForm ownerId={userId} />}
+                </>
+              )}
             </>
           )}
           <section className="profile-reservations">
@@ -251,6 +287,42 @@ const Profile = () => {
               />
             )}
           </section>
+          {profileIsOwner && (
+            <section className="profile-my-houses">
+              <h2>{t('profile.myProperties')}</h2>
+              {areHousesLoading && (
+                <p className="profile-state" role="status">{t('home.loadingListings')}</p>
+              )}
+              {!areHousesLoading && housesError && (
+                <p className="auth-message" role="alert">{t('home.listingsError')}</p>
+              )}
+              {!areHousesLoading && !housesError && userHouses.length === 0 && (
+                <p className="profile-state">{t('home.noListings')}</p>
+              )}
+              {!areHousesLoading && !housesError && userHouses.length > 0 && (
+                <div className="profile-house-grid">
+                  {userHouses.map((house) => {
+                    const listing = mapHouseToListing(house, lang, t);
+                    return (
+                      <div className="profile-house-card" key={house.id}>
+                        <p className="profile-house-id">
+                          {t('profile.house.id')}: #{house.id}
+                        </p>
+                        <LocationCard logement={listing} linkToDetails={false} />
+                        <button
+                          className="profile-house-edit-button"
+                          type="button"
+                          onClick={() => navigate(`/profil/houses/${encodeURIComponent(house.id)}/edit`)}
+                        >
+                          {t('profile.house.edit')}
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
+          )}
           <button className="auth-submit profile-logout-button" type="button" onClick={handleLogout}>
             {t('auth.logout')}
           </button>

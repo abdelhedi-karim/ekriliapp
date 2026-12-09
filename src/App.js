@@ -13,6 +13,7 @@ import AdminDemandsList from "./pages/AdminDemandsList";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Profile from "./pages/Profile";
+import EditHouse from "./pages/EditHouse";
 
 function App() {
   useEffect(() => {
@@ -42,6 +43,7 @@ function App() {
           <Route path="/login" exact element={<Login />} />
           <Route path="/register" exact element={<Register />} />
           <Route path="/profil" exact element={<Profile />} />
+          <Route path="/profil/houses/:id/edit" element={<EditHouse />} />
           <Route path="*" element={<Navigate to="/404" replace />} />
         </Routes>
       </Router>

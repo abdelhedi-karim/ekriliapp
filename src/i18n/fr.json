@@ -38,6 +38,12 @@
     "min": "Min",
     "max": "Max"
   },
+  "houseTypes": {
+    "s0": "Séjour, salle de bain et cuisine",
+    "s1": "Une chambre et un salon",
+    "s2": "Deux chambres et un salon",
+    "s3": "Trois chambres et un salon"
+  },
   "home": {
     "title": "Chez vous, partout et ailleurs",
     "loadingListings": "Chargement des logements...",
@@ -190,6 +196,7 @@
     "whatsapp": "WhatsApp",
     "type": "Type de compte",
     "notProvided": "Non renseigné",
+    "myProperties": "Mes logements",
     "reservations": {
       "title": "Mes réservations",
       "clientTitle": "Mes demandes de réservation",
@@ -211,6 +218,14 @@
     "house": {
       "title": "Ajouter un logement",
       "subtitle": "Publiez les informations de votre logement.",
+      "edit": "Modifier le logement",
+      "editTitle": "Modifier le logement",
+      "editSubtitle": "Mettez à jour les informations de votre logement.",
+      "id": "ID du logement",
+      "loading": "Chargement du logement...",
+      "notFound": "Logement introuvable.",
+      "loadError": "Impossible de charger ce logement. Veuillez réessayer.",
+      "notOwner": "Vous ne pouvez modifier que vos propres logements.",
       "description": "Description",
       "chooseDescription": "Choisissez une description",
       "descriptionRequired": "Veuillez choisir une description.",
@@ -226,6 +241,7 @@
       "locationPlaceholder": "Sélectionnez un emplacement sur la carte",
       "locationRequired": "Veuillez sélectionner une région.",
       "pricePerNight": "Prix par nuit",
+      "priceInvalid": "Saisissez un prix valide, positif ou nul.",
       "currency": "Devise",
       "euro": "Euro (EUR)",
       "usDollar": "Dollar américain (USD)",
@@ -239,8 +255,12 @@
       "petsAllowed": "Animaux acceptés",
       "submit": "Ajouter le logement",
       "saving": "Envoi en cours...",
+      "editSubmit": "Enregistrer les modifications",
+      "editSaving": "Enregistrement des modifications...",
+      "cancel": "Annuler",
       "success": "Votre logement a été ajouté avec succès.",
-      "error": "Impossible d’ajouter le logement. Veuillez réessayer.",
+      "editSuccess": "Votre logement a été modifié avec succès.",
+      "error": "Impossible d’enregistrer le logement. Veuillez réessayer.",
       "cloudinaryConfigError": "Configurez le nom Cloudinary et un préréglage de téléversement non signé pour envoyer les photos.",
       "imageUploadError": "Impossible de téléverser une photo. Vérifiez votre configuration Cloudinary et réessayez."
     }

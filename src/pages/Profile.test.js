@@ -1,9 +1,10 @@
 import React from 'react';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { LanguageProvider } from '../i18n/LanguageProvider';
 import api from '../api';
 import Profile from './Profile';
+import EditHouse from './EditHouse';
 
 jest.mock('../api', () => ({
   __esModule: true,
@@ -14,12 +15,18 @@ jest.mock('../api', () => ({
 }));
 
 jest.mock('../components/layout', () => ({ children }) => <>{children}</>);
-jest.mock('../components/AddHouseForm', () => () => <div data-testid="add-house-form" />);
+jest.mock('../components/PriceDisplay', () => () => null);
+jest.mock('../components/AddHouseForm', () => ({ house }) => (
+  <div data-testid="add-house-form" data-house-id={house?.id || ''} />
+));
 
-const renderProfile = () => render(
-  <MemoryRouter>
+const renderProfile = (initialEntry = '/profil') => render(
+  <MemoryRouter initialEntries={[initialEntry]}>
     <LanguageProvider>
-      <Profile />
+      <Routes>
+        <Route path="/profil" element={<Profile />} />
+        <Route path="/profil/houses/:id/edit" element={<EditHouse />} />
+      </Routes>
     </LanguageProvider>
   </MemoryRouter>
 );
@@ -40,6 +47,9 @@ beforeEach(() => {
           { id: 4, user_client_id: 9, user_owner_id: 7, house_id: 104, date_in: '2026-12-09', date_out: '2026-12-10', montant: '100.00', confirme: false },
         ],
       });
+    }
+    if (path === '/api/houses') {
+      return Promise.resolve({ data: [] });
     }
     return Promise.reject(new Error(`Unexpected API request: ${path}`));
   });
@@ -84,7 +94,7 @@ test('allows the owner to accept a pending reservation', async () => {
   expect(within(reservationCard).queryByRole('button', { name: 'Accept reservation' })).not.toBeInTheDocument();
 });
 
-test('shows the add-house form only to property owners', async () => {
+test('opens the add-house form from a button shown only to property owners', async () => {
   api.get.mockImplementation((path) => {
     if (path === '/api/users/7') {
       return Promise.resolve({ data: { fullname: 'Test Owner', type: 'proprietaire' } });
@@ -92,12 +102,26 @@ test('shows the add-house form only to property owners', async () => {
     if (path === '/api/reservations') {
       return Promise.resolve({ data: [] });
     }
+    if (path === '/api/houses') {
+      return Promise.resolve({
+        data: [
+          { id: 21, owner_id: 7, description: 'My test house', localisation: 'Tunis', price: 150, currency: 'TND', imgs: [] },
+          { id: 22, owner_id: 8, description: 'Someone elses house', localisation: 'Sfax', price: 200, currency: 'TND', imgs: [] },
+        ],
+      });
+    }
     return Promise.reject(new Error(`Unexpected API request: ${path}`));
   });
 
   const ownerRender = renderProfile();
 
+  fireEvent.click(await screen.findByRole('button', { name: 'Add a property' }));
   expect(await screen.findByTestId('add-house-form')).toBeInTheDocument();
+  const propertiesSection = screen.getByRole('heading', { name: 'My properties' }).parentElement;
+  expect(await within(propertiesSection).findByRole('heading', { name: 'My test house' })).toBeInTheDocument();
+  expect(within(propertiesSection).queryByRole('link', { name: /My test house/ })).not.toBeInTheDocument();
+  expect(within(propertiesSection).getByText('Property ID: #21')).toBeInTheDocument();
+  expect(within(propertiesSection).queryByText('Someone elses house')).not.toBeInTheDocument();
   ownerRender.unmount();
 
   api.get.mockImplementation((path) => {
@@ -112,8 +136,59 @@ test('shows the add-house form only to property owners', async () => {
 
   const secondRender = renderProfile();
   await screen.findByText('Test Client');
+  expect(screen.queryByRole('button', { name: 'Add a property' })).not.toBeInTheDocument();
   expect(screen.queryByTestId('add-house-form')).not.toBeInTheDocument();
   secondRender.unmount();
+});
+
+test('lets an owner open the edit form for one of their properties', async () => {
+  api.get.mockImplementation((path) => {
+    if (path === '/api/users/7') {
+      return Promise.resolve({ data: { fullname: 'Test Owner', type: 'proprietaire' } });
+    }
+    if (path === '/api/reservations') {
+      return Promise.resolve({ data: [] });
+    }
+    if (path === '/api/houses') {
+      return Promise.resolve({
+        data: [
+          { id: 21, owner_id: 7, description: 'My test house', localisation: 'Tunis', imgs: [] },
+          { id: 22, owner_id: 8, description: 'Someone elses house', localisation: 'Sfax', imgs: [] },
+        ],
+      });
+    }
+    if (path === '/api/houses/21') {
+      return Promise.resolve({
+        data: { id: 21, owner_id: 7, description: 's1', localisation: 'Tunis', price: 150, currency: 'TND', imgs: [] },
+      });
+    }
+    return Promise.reject(new Error(`Unexpected API request: ${path}`));
+  });
+
+  renderProfile();
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Edit property' }));
+
+  expect(await screen.findByTestId('add-house-form')).toHaveAttribute('data-house-id', '21');
+  await waitFor(() => expect(api.get).toHaveBeenCalledWith('/api/houses/21'));
+  expect(screen.queryByRole('link', { name: /My test house/ })).not.toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Edit property' })).not.toBeInTheDocument();
+});
+
+test('prevents editing a property owned by another user', async () => {
+  api.get.mockImplementation((path) => {
+    if (path === '/api/houses/21') {
+      return Promise.resolve({
+        data: { id: 21, owner_id: 8, description: 's1', localisation: 'Tunis', price: 150, currency: 'TND', imgs: [] },
+      });
+    }
+    return Promise.reject(new Error(`Unexpected API request: ${path}`));
+  });
+
+  renderProfile('/profil/houses/21/edit');
+
+  expect(await screen.findByRole('alert')).toHaveTextContent('You can only edit your own properties.');
+  expect(screen.queryByTestId('add-house-form')).not.toBeInTheDocument();
 });
 
 test('hides owner reservations and shows not-confirmed status for clients', async () => {

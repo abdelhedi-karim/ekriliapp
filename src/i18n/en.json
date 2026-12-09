@@ -38,6 +38,12 @@
     "min": "Min",
     "max": "Max"
   },
+  "houseTypes": {
+    "s0": "Living room, bathroom and kitchen",
+    "s1": "One bedroom and living room",
+    "s2": "Two bedrooms and living room",
+    "s3": "Three bedrooms and living room"
+  },
   "home": {
     "title": "Feel at home, wherever you are",
     "loadingListings": "Loading properties...",
@@ -190,6 +196,7 @@
     "whatsapp": "WhatsApp",
     "type": "Account type",
     "notProvided": "Not provided",
+    "myProperties": "My properties",
     "reservations": {
       "title": "My reservations",
       "clientTitle": "Reservations I made",
@@ -211,6 +218,14 @@
     "house": {
       "title": "Add a property",
       "subtitle": "Share information about your property.",
+      "edit": "Edit property",
+      "editTitle": "Edit property",
+      "editSubtitle": "Update your property's information.",
+      "id": "Property ID",
+      "loading": "Loading property...",
+      "notFound": "Property not found.",
+      "loadError": "Could not load this property. Please try again.",
+      "notOwner": "You can only edit your own properties.",
       "description": "Description",
       "chooseDescription": "Choose a description",
       "descriptionRequired": "Please choose a description.",
@@ -226,6 +241,7 @@
       "locationPlaceholder": "Select a location on the map",
       "locationRequired": "Please select a region.",
       "pricePerNight": "Price per night",
+      "priceInvalid": "Enter a valid non-negative price.",
       "currency": "Currency",
       "euro": "Euro (EUR)",
       "usDollar": "US dollar (USD)",
@@ -239,8 +255,12 @@
       "petsAllowed": "Pets allowed",
       "submit": "Add property",
       "saving": "Submitting...",
+      "editSubmit": "Save changes",
+      "editSaving": "Saving changes...",
+      "cancel": "Cancel",
       "success": "Your property was added successfully.",
-      "error": "Could not add the property. Please try again.",
+      "editSuccess": "Your property was updated successfully.",
+      "error": "Could not save the property. Please try again.",
       "cloudinaryConfigError": "Configure your Cloudinary cloud name and unsigned upload preset to upload photos.",
       "imageUploadError": "Could not upload a photo. Check your Cloudinary configuration and try again."
     }

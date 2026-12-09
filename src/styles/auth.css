@@ -55,7 +55,10 @@
 .auth-switch { text-align: center; margin-top: 18px; color: #555; }
 .auth-switch a { color: #ff6060; font-weight: 800; }
 
-.profile-card { width: min(100%, 600px); }
+.profile-card { width: min(100%, 1200px); }
+.house-edit-card { max-width: 800px; }
+.profile-card > .add-house,
+.profile-my-houses > .add-house { max-width: 760px; margin-inline: auto; }
 .profile-logout-button { display: block; width: 100%; }
 .profile-reservation-accept-button {
   margin-top: 12px;
@@ -76,6 +79,92 @@
   border-top: 1px solid rgba(255, 96, 96, 0.16);
 }
 .profile-reservations > h2 { margin-bottom: 18px; color: #ff6060; font-size: 1.4rem; }
+.profile-my-houses {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 96, 96, 0.16);
+}
+.profile-my-houses > h2 { margin-bottom: 18px; color: #ff6060; font-size: 1.4rem; }
+.profile-house-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+.profile-house-grid .card-bloc-item {
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 0;
+  flex: initial;
+}
+.profile-house-grid .card-link-content {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 255px;
+}
+.profile-house-grid .card-link-content::before {
+  position: absolute;
+  width: 100%;
+  height: 50%;
+  border-radius: 0 0 10px 10px;
+  background-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.35));
+  content: "";
+}
+.profile-house-grid .card-link-content .card-title {
+  position: absolute;
+  width: 100%;
+}
+.profile-house-grid .card-link-content .card-title h2 {
+  margin: 15px 19px;
+  color: #fff;
+  font-size: 18px;
+}
+.profile-house-grid .card-link-content img {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.profile-house-card { min-width: 0; }
+.profile-house-id {
+  margin: 0 0 6px;
+  color: #777;
+  font-size: 0.875rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.profile-house-edit-button,
+.house-cancel-button {
+  border: 1px solid #ff6060;
+  border-radius: 9px;
+  padding: 10px 14px;
+  background: #fff;
+  color: #ff6060;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.profile-house-edit-button { width: 100%; margin-top: 8px; }
+.house-form-actions { display: flex; gap: 10px; }
+.house-form-actions .auth-submit { flex: 1; }
+.house-cancel-button { margin-top: 22px; }
+.house-cancel-button:disabled { cursor: wait; opacity: 0.7; }
+@media (min-width: 641px) {
+  .profile-house-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+@media (min-width: 1024px) {
+  .profile-house-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+  }
+}
 .profile-reservation-section { margin: 20px 0; }
 .profile-reservation-section h3 { margin-bottom: 12px; color: #333; }
 .profile-reservation-list { display: grid; gap: 12px; padding: 0; list-style: none; }

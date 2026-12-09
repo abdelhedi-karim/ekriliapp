@@ -14,7 +14,7 @@ export const mapHouseToListing = (house, lang, t) => {
     .filter(Boolean);
   const description = typeof house.description === 'string' ? house.description : '';
   const translationKey = `houseTypes.${description}`;
-  const translatedTitle = lang === 'ar' && typeof t === 'function' ? t(translationKey) : '';
+  const translatedTitle = typeof t === 'function' ? t(translationKey) : '';
   const title = translatedTitle && translatedTitle !== translationKey
     ? translatedTitle
     : description;
