@@ -25,7 +25,8 @@
   },
   "search": {
     "placeholder": "ابحث عن سكن...",
-    "label": "البحث"
+    "label": "البحث",
+    "action": "بحث"
   },
   "filter": {
     "location": "المكان",
@@ -44,9 +45,17 @@
   },
   "home": {
     "title": "في بيتك، في كل مكان    ",
+    "heroSubtitle": "اكتشف شققًا ومنازل  في مختلف أنحاء تونس.",
+    "featuredEyebrow": "فرصنا",
+    "featuredListings": "عقارات للاستكشاف",
+    "availableListings": "عقارًا متاحًا",
     "loadingListings": "جارٍ تحميل العقارات...",
     "listingsError": "تعذر تحميل العقارات. يرجى المحاولة مرة أخرى.",
     "noListings": "لم يتم العثور على عقارات.",
+    "ramadanPromoEyebrow": "عرض رمضان",
+    "ramadanPromoTitle": "إقامة أقل تكلفة في  رمضان",
+    "ramadanPromoDescription": "خصم 20% على كل ليلة من 8 فبراير إلى 9 مارس 2027.",
+    "ramadanPromoDiscount": "-20%",
     "helmetTitle": "عقارات إكرلي | عقارات في تونس",
     "helmetDescription": "اعثر على أفضل العروض العقارية مع إكرلي. بيع، إيجار، شراء منازل، شقق، أراضي.",
     "helmetKeywords": "العقارات، منازل للبيع، إيجار، تونس"
@@ -195,6 +204,7 @@
     "loading": "جارٍ تحميل الملف الشخصي...",
     "loadError": "تعذر تحميل الملف الشخصي. يرجى المحاولة مرة أخرى.",
     "notFound": "لم يتم العثور على المستخدم.",
+    "balance": "الرصيد",
     "name": "الاسم الكامل",
     "email": "البريد الإلكتروني",
     "whatsapp": "واتساب",
@@ -215,13 +225,31 @@
       "paymentMethod": "طريقة الدفع",
       "status": "الحالة",
       "confirmed": "مؤكد في انتظار الدفع",
+      "paid": "مدفوعة",
       "pending": "غير مؤكدة",
       "rejected": "مرفوض",
       "accept": "قبول الحجز",
       "accepting": "جارٍ قبول الحجز...",
       "reject": "رفض الحجز",
       "rejecting": "جارٍ رفض الحجز...",
-      "actionError": "تعذر تحديث هذا الحجز. يرجى المحاولة مرة أخرى."
+      "actionError": "تعذر تحديث هذا الحجز. يرجى المحاولة مرة أخرى.",
+      "addProlongation": "إضافة تمديد",
+      "newDateOut": "تاريخ المغادرة الجديد",
+      "prolongationPrice": "سعر التمديد",
+      "prolongationTitle": "تمديد",
+      "prolongationPending": "قيد الانتظار",
+      "prolongationConfirmed": "مؤكد",
+      "prolongationAwaitingPayment": "مؤكد في انتظار الدفع",
+      "confirmProlongation": "تأكيد التمديد",
+      "confirmingProlongation": "جارٍ التأكيد...",
+      "rejectProlongation": "رفض التمديد",
+      "rejectingProlongation": "جارٍ الرفض...",
+      "prolongationActionError": "تعذر تحديث هذا التمديد. يرجى المحاولة مرة أخرى.",
+      "submitProlongation": "طلب التمديد",
+      "submittingProlongation": "جارٍ الإرسال...",
+      "cancelProlongation": "إلغاء",
+      "prolongationError": "تعذر إضافة التمديد. يرجى المحاولة مرة أخرى.",
+      "prolongationSuccess": "تمت إضافة التمديد."
     },
     "house": {
       "title": "إضافة عقار",

@@ -76,6 +76,7 @@ test('creates a reservation using the signed-in user and listing data', async ()
     montant: 251,
     confirme: false,
     mode_paiement: 'Western Union',
+    payer: false,
   }));
   expect(await screen.findByRole('status')).toHaveTextContent('Your reservation request was sent.');
 });

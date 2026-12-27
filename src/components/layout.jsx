@@ -4,7 +4,6 @@ import { NavLink } from "react-router-dom";
 
 import { useTranslation } from '../i18n/LanguageProvider';
 import { useCurrency } from '../CurrencyProvider';
-import SocialButtons from './SocialButtons';
 
 const Layout = ({ children }) => {
   const [isAuthenticated] = useState(() => Boolean(localStorage.getItem('ekrilly_current_user')));
@@ -83,7 +82,6 @@ const Layout = ({ children }) => {
       </header>
       <main>
         {children}
-        <SocialButtons />
       </main>
       <footer>
         <p>{t('footer.copyright')}</p>

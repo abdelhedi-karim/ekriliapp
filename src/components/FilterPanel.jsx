@@ -63,6 +63,13 @@ export default function FilterPanel({ filters, onFilterChange, locations }) {
             />
           </div>
         </div>
+        <button
+          type="button"
+          className="filter-search-button"
+          onClick={() => document.querySelector('.home-listings')?.scrollIntoView({ behavior: 'smooth' })}
+        >
+          {t('search.action')}
+        </button>
       </div>
     </div>
   );

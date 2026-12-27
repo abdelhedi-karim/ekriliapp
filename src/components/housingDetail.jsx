@@ -8,6 +8,7 @@ import api from '../api';
 import { mapHouseToListing } from '../houseUtils';
 import PriceDisplay from './PriceDisplay';
 import { formatCurrency, supportedCurrencies } from '../currencyUtils';
+import { calculateDiscountedNightlyPrice, calculateStayPrice, countPromotionNights, RAMADAN_PROMOTION } from '../promotionUtils';
 import '../styles/auth.css';
 
 const getStoredUser = () => {
@@ -56,7 +57,8 @@ const HousingDetail = () => {
     const reservationCurrency = supportedCurrencies.includes(logement?.currency)
         ? logement.currency
         : 'TND';
-    const total = nightlyPrice * nightCount;
+    const promotionNightCount = countPromotionNights(dateIn, dateOut);
+    const total = calculateStayPrice(nightlyPrice, dateIn, dateOut);
 
     useEffect(() => {
         let isActive = true;
@@ -127,6 +129,7 @@ const HousingDetail = () => {
                 montant: Number(total.toFixed(2)),
                 confirme: false,
                 mode_paiement: paymentMethod,
+                payer: false,
             });
             setReservationMessage(t('listing.reservation.success'));
             setDateIn('');
@@ -151,12 +154,15 @@ const HousingDetail = () => {
                     <h2>{logement?.displayLocation || logement?.location}</h2>
                     {/* Price display below title/location */}
                     {logement?.price !== null && logement?.price !== undefined && logement?.price !== '' && (
-                      <PriceDisplay
-                        className="detail-price"
-                        style={{margin:'10px 0',fontWeight:600,fontSize:'1.2em',color:'#d32f2f'}}
-                        price={logement.price}
-                        currency={logement.currency}
-                      />
+                      <div className="detail-promo-price">
+                        <span className="detail-promo-badge">Ramadan -{RAMADAN_PROMOTION.discountPercent}%</span>
+                        <PriceDisplay
+                          className="detail-price"
+                          style={{margin:'10px 0',fontWeight:600,fontSize:'1.2em',color:'#d32f2f'}}
+                          price={calculateDiscountedNightlyPrice(logement.price)}
+                          currency={logement.currency}
+                        />
+                      </div>
                     )}
                    
                 </div>
@@ -238,9 +244,16 @@ const HousingDetail = () => {
                             ))}
                         </fieldset>
                         {nightCount > 0 && Number.isFinite(total) && (
-                            <p className="reservation-total">
-                                {t('listing.reservation.total')}: {formatCurrency(total, reservationCurrency, lang)}
-                            </p>
+                            <>
+                                {promotionNightCount > 0 && (
+                                    <p className="ramadan-discount-summary">
+                                        Ramadan: {promotionNightCount} {promotionNightCount === 1 ? 'night' : 'nights'} -{RAMADAN_PROMOTION.discountPercent}%
+                                    </p>
+                                )}
+                                <p className="reservation-total">
+                                    {t('listing.reservation.total')}: {formatCurrency(total, reservationCurrency, lang)}
+                                </p>
+                            </>
                         )}
                         <button className="auth-submit" type="submit" disabled={isBooking}>
                             {isBooking ? t('listing.reservation.submitting') : t('listing.reservation.submit')}

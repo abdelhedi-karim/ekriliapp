@@ -42,9 +42,16 @@ beforeEach(() => {
       return Promise.resolve({
         data: [
           { id: 1, user_client_id: 7, user_owner_id: 8, house_id: 101, date_in: '2026-12-01', date_out: '2026-12-03', montant: '250.00', confirme: false },
-          { id: 2, user_client_id: 9, user_owner_id: 7, house_id: 102, date_in: '2026-12-05', date_out: '2026-12-06', montant: '120.00', confirme: true },
+          { id: 2, user_client_id: 9, user_owner_id: 7, house_id: 102, date_in: '2026-12-05', date_out: '2026-12-06', montant: '120.00', confirme: true, payer: true },
           { id: 3, user_client_id: 9, user_owner_id: 8, house_id: 103, date_in: '2026-12-07', date_out: '2026-12-08', montant: '90.00', confirme: true },
           { id: 4, user_client_id: 9, user_owner_id: 7, house_id: 104, date_in: '2026-12-09', date_out: '2026-12-10', montant: '100.00', confirme: false },
+        ],
+      });
+    }
+    if (path === '/api/prolongations') {
+      return Promise.resolve({
+        data: [
+          { id: 20, reservation_id: 2, new_date_out: '2026-12-08', price: '60.00', type: false, payer: false },
         ],
       });
     }
@@ -76,6 +83,44 @@ test('separates reservations made by the user from reservations for their proper
   expect(within(ownerSection).queryByText('Property #101')).not.toBeInTheDocument();
   expect(within(ownerSection).queryByText('Property #103')).not.toBeInTheDocument();
   await waitFor(() => expect(api.get).toHaveBeenCalledWith('/api/reservations'));
+});
+
+test('shows a paid reservation with a paid status', async () => {
+  renderProfile();
+
+  const ownerSection = (await screen.findByRole('heading', { name: 'Reservations for my properties' })).parentElement;
+  const paidReservation = await within(ownerSection).findByText('Property #102');
+  const reservationCard = paidReservation.closest('li');
+
+  expect(within(reservationCard).getByText('Paid')).toBeInTheDocument();
+  expect(within(reservationCard).getByText('Paid')).toHaveClass('is-paid');
+});
+
+test('shows a prolongation below the matching reservation status', async () => {
+  renderProfile();
+
+  const ownerSection = (await screen.findByRole('heading', { name: 'Reservations for my properties' })).parentElement;
+  const reservation = await within(ownerSection).findByText('Property #102');
+  const reservationCard = reservation.closest('li');
+
+  expect(await within(reservationCard).findByText('2026-12-08')).toBeInTheDocument();
+  expect(within(reservationCard).getByText('60.00')).toBeInTheDocument();
+  expect(within(reservationCard).getByText('Pending')).toHaveClass('is-prolongation-pending');
+});
+
+test('allows the owner to confirm a pending prolongation awaiting payment', async () => {
+  renderProfile();
+
+  const ownerSection = (await screen.findByRole('heading', { name: 'Reservations for my properties' })).parentElement;
+  const reservation = await within(ownerSection).findByText('Property #102');
+  const reservationCard = reservation.closest('li');
+
+  fireEvent.click(await within(reservationCard).findByRole('button', { name: 'Confirm prolongation' }));
+
+  await waitFor(() => {
+    expect(api.patch).toHaveBeenCalledWith('/api/prolongations/20', { type: true });
+    expect(within(reservationCard).getByText('Confirmed – awaiting payment')).toHaveClass('is-prolongation-confirmed');
+  });
 });
 
 test('allows the owner to accept a pending reservation', async () => {

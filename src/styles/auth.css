@@ -198,7 +198,42 @@
 }
 .profile-reservation-status.is-pending { background: #fff3cd; color: #856404; }
 .profile-reservation-status.is-confirmed { background: #fff3cd; color: #856404; }
+.profile-reservation-status.is-paid { background: #d1e7dd; color: #0f5132; }
 .profile-reservation-status.is-rejected { background: #f8d7da; color: #842029; }
+.profile-reservation-status.is-prolongation-paid { background: #d1e7dd; color: #0f5132; }
+.profile-reservation-status.is-prolongation-confirmed { background: #fff3cd; color: #856404; }
+.profile-reservation-status.is-prolongation-pending { background: #fff3cd; color: #856404; }
+.profile-reservation-status.is-prolongation-rejected { background: #f8d7da; color: #842029; }
+.profile-reservation-prolongations { margin-top: 14px; }
+.profile-reservation-prolongation-item {
+  display: grid;
+  gap: 8px;
+}
+.profile-reservation-prolongation {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 10px 12px;
+  border-left: 3px solid #198754;
+  background: #f1f8f4;
+  border-radius: 6px;
+}
+.profile-reservation-prolongation dt { color: #777; font-weight: 700; }
+.profile-reservation-prolongation dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+.profile-prolongation { margin-top: 14px; }
+.profile-prolongation-button {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: #ff6060;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.profile-prolongation-form { display: grid; gap: 8px; max-width: 360px; }
+.profile-prolongation-form input { box-sizing: border-box; width: 100%; padding: 9px; }
+.profile-prolongation-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.profile-prolongation-success { margin-top: 12px; color: #137333; font-weight: 700; }
 .profile-row {
   display: grid;
   grid-template-columns: minmax(120px, 0.7fr) 1.3fr;
@@ -217,6 +252,10 @@
   border-top: 1px solid rgba(255, 96, 96, 0.16);
 }
 .reservation-section { max-width: 520px; margin-inline: auto; }
+.detail-promo-price { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.detail-promo-badge,
+.ramadan-discount-summary { color: #d32f2f; font-weight: 700; }
+.ramadan-discount-summary { margin: 16px 0 0; }
 .reservation-total { margin-top: 16px; color: #333; font-weight: 700; }
 .reservation-payment-options {
   display: grid;

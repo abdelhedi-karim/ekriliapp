@@ -27,7 +27,8 @@
   },
   "search": {
     "placeholder": "Search for a property...",
-    "label": "Search"
+    "label": "Search",
+    "action": "Search"
   },
   "filter": {
     "location": "Location",
@@ -46,9 +47,17 @@
   },
   "home": {
     "title": "Feel at home, wherever you are",
+    "heroSubtitle": "Discover selected apartments, houses and land across Tunisia.",
+    "featuredEyebrow": "Our opportunities",
+    "featuredListings": "Properties to explore",
+    "availableListings": "properties available",
     "loadingListings": "Loading properties...",
     "listingsError": "Could not load properties. Please try again.",
     "noListings": "No properties found.",
+    "ramadanPromoEyebrow": "Ramadan offer",
+    "ramadanPromoTitle": "Stay for less this Ramadan",
+    "ramadanPromoDescription": "20% off every night from 8 February to 9 March 2027.",
+    "ramadanPromoDiscount": "-20%",
     "helmetTitle": "Ekrilly Real Estate | Property in Tunis",
     "helmetDescription": "Find the best property listings with Ekrilly Real Estate. Buy or rent houses, apartments, and land.",
     "helmetKeywords": "real estate, property for sale, rentals, Tunis"
@@ -197,6 +206,7 @@
     "loading": "Loading profile...",
     "loadError": "Could not load your profile. Please try again.",
     "notFound": "User not found.",
+    "balance": "Balance",
     "name": "Full name",
     "email": "Email address",
     "whatsapp": "WhatsApp",
@@ -217,13 +227,31 @@
       "paymentMethod": "Payment method",
       "status": "Status",
       "confirmed": "Confirmed – awaiting payment",
+      "paid": "Paid",
       "pending": "Not confirmed",
       "rejected": "Rejected",
       "accept": "Accept reservation",
       "accepting": "Accepting...",
       "reject": "Reject reservation",
       "rejecting": "Rejecting...",
-      "actionError": "Could not update this reservation. Please try again."
+      "actionError": "Could not update this reservation. Please try again.",
+      "addProlongation": "Add prolongation",
+      "newDateOut": "New check-out date",
+      "prolongationPrice": "Prolongation price",
+      "prolongationTitle": "Prolongation",
+      "prolongationPending": "Pending",
+      "prolongationConfirmed": "Confirmed",
+      "prolongationAwaitingPayment": "Confirmed – awaiting payment",
+      "confirmProlongation": "Confirm prolongation",
+      "confirmingProlongation": "Confirming...",
+      "rejectProlongation": "Reject prolongation",
+      "rejectingProlongation": "Rejecting...",
+      "prolongationActionError": "Could not update this prolongation. Please try again.",
+      "submitProlongation": "Request prolongation",
+      "submittingProlongation": "Submitting...",
+      "cancelProlongation": "Cancel",
+      "prolongationError": "Could not add the prolongation. Please try again.",
+      "prolongationSuccess": "Prolongation added."
     },
     "house": {
       "title": "Add a property",

@@ -2,11 +2,15 @@ import React from "react";
 import { Link } from 'react-router-dom';
 import PriceDisplay from './PriceDisplay';
 import { useTranslation } from '../i18n/LanguageProvider';
+import { calculateDiscountedNightlyPrice, RAMADAN_PROMOTION } from '../promotionUtils';
 
 const LocationCard = ({ logement, linkToDetails = true }) => {
   const {id, cover, title, location, displayLocation, price, currency} = logement;
   const { t } = useTranslation();
   const hasPrice = price !== null && price !== undefined && price !== '';
+  const promotionalPrice = hasPrice
+    ? calculateDiscountedNightlyPrice(price)
+    : NaN;
   const cardContent = (
     <>
       <div className="card-title">
@@ -31,11 +35,14 @@ const LocationCard = ({ logement, linkToDetails = true }) => {
             </p>
           )}
           {hasPrice && (
-            <PriceDisplay
-              className="card-price"
-              price={price}
-              currency={currency}
-            />
+            <div className="card-promo-price">
+              <span className="card-promo-badge">-{RAMADAN_PROMOTION.discountPercent}%</span>
+              <PriceDisplay
+                className="card-price"
+                price={promotionalPrice}
+                currency={currency}
+              />
+            </div>
           )}
         </div>
       )}

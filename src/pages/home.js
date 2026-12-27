@@ -4,7 +4,6 @@ import Layout from '../components/layout';
 import LocationCard from '../components/locationCard';
 import FilterPanel from '../components/FilterPanel';
 import { useTranslation } from '../i18n/LanguageProvider';
-import { FaWhatsapp, FaPhone, FaFacebook, FaEnvelope } from 'react-icons/fa';
 import api from '../api';
 import { mapHouseToListing } from '../houseUtils';
 import { useCurrency } from '../CurrencyProvider';
@@ -102,15 +101,38 @@ export default function Home() {
       </Helmet>
 
       <div className="home">
-        <FilterPanel
-          filters={filters}
-          onFilterChange={setFilters}
-          locations={locationOptions}
-        />
+        <section className="ramadan-promo-banner" aria-label={t('home.ramadanPromoTitle')}>
+          <div>
+            <span>{t('home.ramadanPromoEyebrow')}</span>
+            <h2>{t('home.ramadanPromoTitle')}</h2>
+            <p>{t('home.ramadanPromoDescription')}</p>
+          </div>
+          <strong>{t('home.ramadanPromoDiscount')}</strong>
+        </section>
+        <section className="home-hero">
+          <div className="home-hero__content">
+            <span className="home-hero__eyebrow">Ekrilly Immo</span>
+            <h1>{t('home.title')}</h1>
+            <p>{t('home.heroSubtitle')}</p>
+          </div>
+          <FilterPanel
+            filters={filters}
+            onFilterChange={setFilters}
+            locations={locationOptions}
+          />
+        </section>
 
-      
-
-        <div className="card-container">
+        <section className="home-listings">
+          <div className="home-listings__heading">
+            <div>
+              <span>{t('home.featuredEyebrow')}</span>
+              <h2>{t('home.featuredListings')}</h2>
+            </div>
+            {!isLoading && !loadError && (
+              <p>{filteredLogements.length} {t('home.availableListings')}</p>
+            )}
+          </div>
+          <div className="card-container">
           {isLoading && <p role="status">{t('home.loadingListings')}</p>}
           {loadError && <p role="alert">{t('home.listingsError')}</p>}
           <div className="locations-grid">
@@ -121,34 +143,8 @@ export default function Home() {
           {!isLoading && !loadError && filteredLogements.length === 0 && (
             <p>{t('home.noListings')}</p>
           )}
-        </div>
-      </div>
-
-      <div className="social-buttons-right">
-        <a
-          href="https://wa.me/21621911157"
-          className="social-button whatsapp"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={t('contact.whatsapp')}
-        >
-          <FaWhatsapp />
-        </a>
-        <a href="tel:+21621911157" className="social-button phone" aria-label={t('contact.phone')}>
-          <FaPhone />
-        </a>
-        <a
-          href="https://www.facebook.com/profile.php?id=61575902696209"
-          className="social-button facebook"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={t('contact.facebook')}
-        >
-          <FaFacebook />
-        </a>
-        <a href="mailto:ekrilly-immo@proton.me" className="social-button mail" aria-label={t('contact.email')}>
-          <FaEnvelope />
-        </a>
+          </div>
+        </section>
       </div>
     </Layout>
   );

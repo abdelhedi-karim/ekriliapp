@@ -27,7 +27,8 @@
   },
   "search": {
     "placeholder": "Rechercher un logement...",
-    "label": "Recherche"
+    "label": "Recherche",
+    "action": "Rechercher"
   },
   "filter": {
     "location": "Lieu",
@@ -46,9 +47,17 @@
   },
   "home": {
     "title": "Chez vous, partout et ailleurs",
+    "heroSubtitle": "Découvrez des appartements, maisons et terrains sélectionnés partout en Tunisie.",
+    "featuredEyebrow": "Nos opportunités",
+    "featuredListings": "Logements à découvrir",
+    "availableListings": "logements disponibles",
     "loadingListings": "Chargement des logements...",
     "listingsError": "Impossible de charger les logements. Veuillez réessayer.",
     "noListings": "Aucun logement trouvé.",
+    "ramadanPromoEyebrow": "Offre Ramadan",
+    "ramadanPromoTitle": "Séjournez moins cher ce Ramadan",
+    "ramadanPromoDescription": "20 % de réduction sur chaque nuit du 8 février au 9 mars 2027.",
+    "ramadanPromoDiscount": "-20 %",
     "helmetTitle": "Ekrilly Immo | Immobilier a Tunis",
     "helmetDescription": "Trouvez les meilleures offres immobilières avec Ekrilly Immo. Vente, location, achat de maisons, appartements, terrains.",
     "helmetKeywords": "immobilier, maisons à vendre, location, Tunis"
@@ -197,6 +206,7 @@
     "loading": "Chargement du profil...",
     "loadError": "Impossible de charger le profil. Veuillez réessayer.",
     "notFound": "Utilisateur introuvable.",
+    "balance": "Solde",
     "name": "Nom complet",
     "email": "Adresse e-mail",
     "whatsapp": "WhatsApp",
@@ -217,13 +227,31 @@
       "paymentMethod": "Mode de paiement",
       "status": "Statut",
       "confirmed": "Confirmée en attente de paiement",
+      "paid": "Payée",
       "pending": "Non confirmée",
       "rejected": "Refusée",
       "accept": "Accepter la réservation",
       "accepting": "Acceptation...",
       "reject": "Refuser la réservation",
       "rejecting": "Refus en cours...",
-      "actionError": "Impossible de modifier cette réservation. Veuillez réessayer."
+      "actionError": "Impossible de modifier cette réservation. Veuillez réessayer.",
+      "addProlongation": "Ajouter une prolongation",
+      "newDateOut": "Nouvelle date de départ",
+      "prolongationPrice": "Prix de la prolongation",
+      "prolongationTitle": "Prolongation",
+      "prolongationPending": "En attente",
+      "prolongationConfirmed": "Confirmée",
+      "prolongationAwaitingPayment": "Confirmée en attente de paiement",
+      "confirmProlongation": "Confirmer la prolongation",
+      "confirmingProlongation": "Confirmation...",
+      "rejectProlongation": "Refuser la prolongation",
+      "rejectingProlongation": "Refus...",
+      "prolongationActionError": "Impossible de modifier cette prolongation. Veuillez réessayer.",
+      "submitProlongation": "Demander la prolongation",
+      "submittingProlongation": "Envoi...",
+      "cancelProlongation": "Annuler",
+      "prolongationError": "Impossible d'ajouter la prolongation. Veuillez réessayer.",
+      "prolongationSuccess": "Prolongation ajoutée."
     },
     "house": {
       "title": "Ajouter un logement",
