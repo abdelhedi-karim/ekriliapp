@@ -8,7 +8,7 @@ import api from '../api';
 import { mapHouseToListing } from '../houseUtils';
 import PriceDisplay from './PriceDisplay';
 import { formatCurrency, supportedCurrencies } from '../currencyUtils';
-import { calculateDiscountedNightlyPrice, calculateStayPrice, countPromotionNights, RAMADAN_PROMOTION } from '../promotionUtils';
+import { calculateStayPrice, countPromotionNights, RAMADAN_PROMOTION } from '../promotionUtils';
 import '../styles/auth.css';
 
 const getStoredUser = () => {
@@ -154,15 +154,12 @@ const HousingDetail = () => {
                     <h2>{logement?.displayLocation || logement?.location}</h2>
                     {/* Price display below title/location */}
                     {logement?.price !== null && logement?.price !== undefined && logement?.price !== '' && (
-                      <div className="detail-promo-price">
-                        <span className="detail-promo-badge">Ramadan -{RAMADAN_PROMOTION.discountPercent}%</span>
-                        <PriceDisplay
-                          className="detail-price"
-                          style={{margin:'10px 0',fontWeight:600,fontSize:'1.2em',color:'#d32f2f'}}
-                          price={calculateDiscountedNightlyPrice(logement.price)}
-                          currency={logement.currency}
-                        />
-                      </div>
+                      <PriceDisplay
+                        className="detail-price"
+                        style={{margin:'10px 0',fontWeight:600,fontSize:'1.2em',color:'#d32f2f'}}
+                        price={logement.price}
+                        currency={logement.currency}
+                      />
                     )}
                    
                 </div>
